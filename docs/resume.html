@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>求职简历初稿 · Daniela</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece7db;color:#23201b;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.page{max-width:820px;margin:18px auto;background:#fffdf8;padding:38px 44px;box-shadow:0 2px 18px rgba(0,0,0,.12)}
+h1{font-size:26px;margin:0}.role{color:#2f5d8a;font-weight:700;margin:4px 0 2px}
+.meta{color:#6f6a5f;font-size:13px}
+h2{font-size:16px;border-bottom:2px solid #2f5d8a;padding-bottom:4px;margin:22px 0 10px;color:#2f5d8a}
+h3{font-size:14.5px;margin:12px 0 4px}.sub{color:#6f6a5f;font-size:12.5px}
+ul{margin:4px 0 4px 18px;padding:0;font-size:13.5px}li{margin:2px 0}
+.skills{display:flex;flex-wrap:wrap;gap:6px}.skills span{background:#eef2f8;border:1px solid #c8dcf2;border-radius:6px;padding:2px 9px;font-size:12.5px}
+.todo{background:#fdf3e3;border:1px dashed #b8862b;border-radius:6px;padding:1px 6px;font-size:12px;color:#8a5a2b}
+.tag{font-size:11px;background:#2e7d5b;color:#fff;border-radius:5px;padding:1px 7px;margin-left:6px}.tag.doing{background:#b8862b}.tag.plan{background:#9a9484}
+.note{max-width:820px;margin:0 auto 30px;font-size:13px;color:#6f6a5f;padding:0 8px}
+button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 16px;cursor:pointer}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none}.note,button{display:none}}
+@media(max-width:640px){.page{padding:24px 18px}}
+</style></head><body>
+<div class="page">
+<h1>Daniela</h1>
+<p class="role">Java 后端 / 全栈开发（应届毕业生）</p>
+<p class="meta">GitHub：github.com/gminghao · 博客：<span class="todo">上线后填链接</span> · 邮箱：<span class="todo">待填</span> · 电话：<span class="todo">待填</span></p>
+
+<h2>教育背景</h2>
+<p><span class="todo">学校待填</span> · <span class="todo">专业待填</span> · <span class="todo">毕业年份待填</span></p>
+<ul><li>主修与自学方向：Java Web 开发、数据库、计算机网络、操作系统、数据结构</li></ul>
+
+<h2>专业技能</h2>
+<div class="skills"><span>Java 21</span><span>Spring Boot 3</span><span>MyBatis-Plus</span><span>MySQL</span><span>PostgreSQL/pgvector</span><span>Redis</span><span>Vue 3 + TypeScript</span><span>Docker</span><span>Git/GitHub Actions</span><span>Spring AI / RAG</span><span>Linux</span></div>
+<ul>
+<li>后端：Spring Boot REST API、统一异常与参数校验、JWT 鉴权、MyBatis-Plus 分页与事务</li>
+<li>数据：MySQL 索引与事务理解、Redis 缓存与分布式锁、pgvector 向量检索（RAG）</li>
+<li>前端：Vue 3 组件/路由/状态管理、Element Plus、接口联调</li>
+<li>工程：Docker Compose 部署、Nginx 反代、GitHub Actions 自动发布、接口测试</li>
+<li>AI：Spring AI Alibaba 流式对话、结构化输出、RAG 知识库构建</li></ul>
+
+<h2>项目经历</h2>
+<h3>AI 智能面试系统（毕业设计）<span class="tag doing">进行中</span></h3>
+<p class="sub">Spring Boot 3.4 · Spring AI Alibaba · PostgreSQL/pgvector · Redis · Vue 3 · github.com/gminghao/bs_aiinterview</p>
+<ul>
+<li>系统功能：RAG 模拟面试（SSE 流式）、简历结构化分析（ReAct Agent）、错题本、知识点管理、JWT 认证与 Redis 三级限流</li>
+<li>本人工作：Docker 一键部署改造、Java 知识库构建与向量化（Obsidian 笔记清洗入向量库）、Vue 3 前端实现、接口与 RAG 检索质量测试</li>
+<li><span class="todo">量化结果待实测后填：如检索命中率、接口响应时间</span></li></ul>
+
+<h3>星标项目管家<span class="tag plan">12周主线 P1 · W4 上线后替换本段</span></h3>
+<p class="sub">Spring Boot · MySQL · Vue 3 · Docker · GitHub API</p>
+<ul><li>将 93 个 GitHub 星标项目做成可搜索/分类/打标签的网站，独立完成前后端、测试与 VPS 上线</li>
+<li><span class="todo">上线地址与量化指标待填</span></li></ul>
+
+<h3>教学机构管理系统<span class="tag">已完成</span></h3>
+<p class="sub">github.com/gminghao/Teaching-institution-management-system</p>
+<ul><li>面向中小型培训机构：课程展示与报名购买、学员/报名/收费管理、仪表盘数据分析</li></ul>
+
+<h3>YouTube 字幕提取工具<span class="tag">已完成</span></h3>
+<p class="sub">TypeScript · github.com/gminghao/subtitle-extractor</p>
+<ul><li>抓取并提取 YouTube 视频字幕，练习 HTTP 请求、数据解析与工具化封装</li></ul>
+
+<h2>学习与输出</h2>
+<ul>
+<li>技术博客：持续记录项目实战与报错复盘（现象—根因—修复），<span class="todo">链接待填</span></li>
+<li>开源研究：系统分类整理 93 个 GitHub 星标项目（AI Agent/算法/Java 等 10 类），形成技术选型参考</li>
+<li>课程项目实战：苍穹外卖结构阅读、黑马点评 Redis 高并发模块开发（缓存三问/秒杀/Feed 流）<span class="todo">完成后更新</span></li></ul>
+
+<h2>自我评价</h2>
+<ul><li>项目驱动型学习：每个项目做到上线+仓库+复盘闭环，能讲清技术选型与排错过程</li>
+<li>善用 AI 工具提效（规格驱动开发、报错复盘、评测集验证），同时保留独立改造与测试验证</li></ul>
+</div>
+<p class="note">使用说明：黄色虚线框为待填项；「进行中/计划」标签随里程碑更新为实测结果。打印：浏览器菜单「打印」即可导出 PDF（已做打印样式）。简历每条经历都应能在 GitHub/博客/上线地址中点开验证。</p>
+<p class="note"><button onclick="window.print()">打印 / 导出 PDF</button></p>
+</body></html>

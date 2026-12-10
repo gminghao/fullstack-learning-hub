@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态能力面板 · Daniela 全栈实战</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#23201b;--mut:#6f6a5f;--line:#e5ddcf;--red:#b33a2b;--gold:#b8862b;--blue:#2f5d8a;--green:#2e7d5b;--purple:#6a4a9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#1d2b3a,#2f5d8a 55%,#b8862b);color:#eef6ff;border-radius:18px;padding:24px 22px}
+.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:4px 0;color:#d8e8f5}
+.big{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 18px;min-width:140px}
+.stat b{font-size:26px;display:block}.stat span{font-size:12.5px;color:#d8e8f5}
+h2{font-size:20px;margin:32px 0 6px;border-left:5px solid var(--blue);padding-left:10px}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}.bar .lab{width:120px;text-align:right;color:var(--mut)}.bar .track{flex:1;background:#eee5d3;border-radius:5px;height:16px}.bar .fill{height:16px;border-radius:5px}.bar .n{font-weight:700;width:64px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
+.t1{background:var(--blue)}.t2{background:var(--green)}.t3{background:var(--purple)}.t4{background:var(--gold)}.t5{background:var(--red)}.tg{background:#9a9484}
+small{color:var(--mut)}ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:4px 0;cursor:pointer}
+label.ck input{margin-top:4px}
+.done{color:var(--mut);text-decoration:line-through}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
+a{color:var(--blue)}
+.pbar{height:12px;background:#eee5d3;border-radius:6px;overflow:hidden}.pbar i{display:block;height:12px;background:var(--green);width:0}
+@media(max-width:640px){.hero h1{font-size:20px}.bar .lab{width:92px}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>动态能力面板</h1>
+<p>Daniela · Java 全家桶 + Vue · 12 周全栈实战（主线 P1/P2/P3 + 五支线）</p>
+<p>规则：勾选必须有证据（仓库提交 / 上线地址 / 博客文 / 演示截图）。每周日晚更新一次，与周记、博客选题同批完成。</p>
+<div class="big">
+<div class="stat"><b id="stCap">0%</b><span>能力清单完成率（70 项）</span></div>
+<div class="stat"><b id="stProj">0/6</b><span>项目证据卡完成</span></div>
+<div class="stat"><b id="stReady">0</b><span>简历就绪度（0–100）</span></div>
+<div class="stat"><b id="stWeek">W1</b><span>当前周（点按钮推进）</span></div>
+</div>
+<p style="margin-top:12px"><button onclick="bumpWeek()">推进到下一周</button> <button onclick="resetAll()">重置面板</button> <small style="color:#d8e8f5">进度保存在本机浏览器，换设备需重新勾选；正式证据以 GitHub/博客为准。</small></p></div>
+
+<h2>技能条（按证据分级）</h2><p class="sub">等级：0 未接触 · 1 了解 · 2 能用（有代码）· 3 能讲（有博客/面试卡）· 4 能排错（有复盘）。点 +/− 调整，升级时请能指出证据。</p>
+<div class="card" id="skills"></div>
+
+<h2>项目证据卡</h2><p class="sub">完成定义：上线地址可访问 + GitHub 仓库 + 复盘文档，三者齐全才勾「完成」。</p>
+<div class="grid" id="projects"></div>
+
+<h2>70 项能力清单</h2><p class="sub">10 组 × 7 项。勾选后自动计入完成率与简历就绪度。</p>
+<div id="groups"></div>
+
+<h2>简历就绪度构成</h2>
+<div class="card"><div class="pbar"><i id="readyBar"></i></div><p id="readyText" style="margin:10px 0 0"></p>
+<ul><li>能力清单完成率 × 40 分</li><li>项目证据卡完成数 × 30 分（每卡 5 分）</li><li>技能条平均等级 × 30 分</li></ul>
+<p><small>80 分以上可放心投递 Java 后端/全栈实习与校招；60–80 可投递并在面试中用博客补证据；60 以下先补项目证据。</small></p></div>
+<p><small>配套文件：全栈实战总计划 v4、求职简历初稿、毕设解析报告。面板初版数据基于 2026-12-11 已核查资产（4 个 GitHub 仓库、93 星标、教程与计划文档）。</small></p>
+</div>
+<script>
+var SKILLS=[["Java 基础",2,"#2f5d8a"],["Spring Boot",2,"#2e7d5b"],["MyBatis-Plus",1,"#2e7d5b"],["MySQL",1,"#b8862b"],["Redis",1,"#b33a2b"],["Vue 3",1,"#2e7d5b"],["TypeScript",1,"#2f5d8a"],["Docker/部署",1,"#6a4a9e"],["Git/GitFlow",2,"#23201b"],["AI/RAG/Agent",1,"#6a4a9e"],["测试/CI",0,"#b33a2b"],["Linux/VPS",1,"#23201b"]];
+var PROJECTS=[
+["P1 星标项目管家","主线 W1–4","93 星标做全栈网站并上线","t1"],
+["P2 AI 资讯雷达","主线 W5–8","爬虫+AI 摘要+定时推送+监控","t1"],
+["P3 个人 Agent 工作台","主线 W9–12","MCP/Skill/Workflow/RAG/PWA","t1"],
+["毕设 AI 智能面试","支线D","bs_aiinterview 补前端/知识库/论文","t5"],
+["黑马点评实战","支线B","Redis 六模块 + 独立改造","t3"],
+["个人博客","支线A","Hexo 站点 + 每周 1 篇","t2"]];
+var GROUPS={
+"网页端":["HTML/CSS 布局","Vue3 组件与路由","表单与校验","接口联调与错误处理","响应式适配","前端构建与部署","性能与体验优化"],
+"客户端":["桌面端形态认知","Electron 了解","本地存储","文件处理","跨平台打包认知","客户端更新机制","桌面与 Web 取舍"],
+"移动端":["移动端布局","PWA 基础","小程序认知","触摸交互","弱网处理","移动端调试","多端适配策略"],
+"后端":["Spring Boot API","MyBatis-Plus CRUD","事务与索引","Redis 缓存","JWT 鉴权","文件上传","定时任务"],
+"测试":["JUnit 单元测试","接口测试","回归测试","压测基础","测试数据准备","缺陷记录","CI 测试门禁"],
+"部署运维":["Linux 常用命令","SSH 与权限","Docker 镜像","Compose 编排","Nginx 反代","日志排查","备份恢复"],
+"自动化与GitFlow":["Git 分支模型","PR 流程","GitHub Actions","自动部署","版本回滚","Issue 管理","发布检查单"],
+"爬虫":["HTTP 与解析","Jsoup/选择器","反爬应对","数据清洗","去重存储","定时抓取","合规边界"],
+"AI与Agent":["LLM API 调用","提示词设计","结构化输出","RAG 向量检索","MCP 接入","Skill 编排","Workflow 与评测"],
+"VibeCoding工作法":["规格驱动开发","AI 提问技巧","代码审查","报错复盘","面试卡沉淀","周记复盘","证据留存"]};
+var S=JSON.parse(localStorage.getItem('capPanel')||'{}');
+S.skills=S.skills||SKILLS.map(function(s){return s[1]}); S.proj=S.proj||PROJECTS.map(function(){return 0}); S.ck=S.ck||{}; S.week=S.week||1;
+function save(){localStorage.setItem('capPanel',JSON.stringify(S));render()}
+function render(){
+ document.getElementById('skills').innerHTML=SKILLS.map(function(s,i){var v=S.skills[i];return '<div class="bar"><span class="lab">'+s[0]+'</span><span class="track"><span class="fill" style="display:block;width:'+(v*25)+'%;background:'+s[2]+'"></span></span><span class="n">Lv'+v+'</span><button onclick="adj('+i+',-1)">−</button><button onclick="adj('+i+',1)">+</button></div>'}).join('');
+ document.getElementById('projects').innerHTML=PROJECTS.map(function(p,i){var d=S.proj[i];return '<div class="card"><span class="tag '+p[3]+'">'+p[1]+'</span><b>'+p[0]+'</b><p><small>'+p[2]+'</small></p><label class="ck"><input type="checkbox" '+(d?'checked':'')+' onchange="togProj('+i+',this.checked)"><span class="'+(d?'done':'')+'">完成（上线+仓库+复盘齐全）</span></label></div>'}).join('');
+ var total=0,done=0,html='';
+ Object.keys(GROUPS).forEach(function(g){html+='<div class="card"><h3 style="margin:0 0 6px">'+g+'</h3>';GROUPS[g].forEach(function(it,j){var k=g+'|'+j;total++;var c=S.ck[k]?1:0;done+=c;html+='<label class="ck"><input type="checkbox" '+(c?'checked':'')+' onchange="togCk(\''+k+'\',this.checked)"><span class="'+(c?'done':'')+'">'+it+'</span></label>'});html+='</div>'});
+ document.getElementById('groups').innerHTML=html;
+ var cap=Math.round(done/total*100), proj=S.proj.reduce(function(a,b){return a+b},0);
+ var avg=S.skills.reduce(function(a,b){return a+b},0)/S.skills.length;
+ var ready=Math.round(cap*0.4+proj*5+avg/4*30);
+ document.getElementById('stCap').textContent=cap+'% ('+done+'/'+total+')';
+ document.getElementById('stProj').textContent=proj+'/6';
+ document.getElementById('stReady').textContent=ready;
+ document.getElementById('stWeek').textContent='W'+S.week;
+ document.getElementById('readyBar').style.width=ready+'%';
+ document.getElementById('readyText').textContent='当前就绪度 '+ready+' 分：能力清单 '+done+'/'+total+'，项目证据卡 '+proj+'/6，技能平均 Lv'+avg.toFixed(1)+'。'+(ready>=80?'已达放心投递线。':ready>=60?'可投递，面试用博客补证据。':'先补项目证据再投递。');
+}
+function adj(i,d){S.skills[i]=Math.max(0,Math.min(4,S.skills[i]+d));save()}
+function togProj(i,c){S.proj[i]=c?1:0;save()}
+function togCk(k,c){S.ck[k]=c?1:0;save()}
+function bumpWeek(){S.week=Math.min(12,S.week+1);save()}
+function resetAll(){if(confirm('重置面板全部进度？')){localStorage.removeItem('capPanel');location.reload()}}
+render();
+</script></body></html>

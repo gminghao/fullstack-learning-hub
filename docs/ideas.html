@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点子库 · 全栈实战</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#23201b;--mut:#6f6a5f;--line:#e5ddcf;--red:#b33a2b;--gold:#b8862b;--blue:#2f5d8a;--green:#2e7d5b;--purple:#6a4a9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#3a2b18,#b8862b 60%,#2e7d5b);color:#fff7e8;border-radius:18px;padding:24px 22px}
+.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:4px 0;color:#f3e3c8}
+h2{font-size:20px;margin:30px 0 6px;border-left:5px solid var(--gold);padding-left:10px}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
+.t1{background:var(--blue)}.t2{background:var(--green)}.t3{background:var(--purple)}.t4{background:var(--gold)}.t5{background:var(--red)}.tg{background:#9a9484}
+small{color:var(--mut)}button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px;margin:2px}
+button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;width:100%;margin:4px 0;background:#fff}
+.score{font-weight:700;color:var(--red)}
+@media(max-width:640px){.hero h1{font-size:20px}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>点子库</h1>
+<p>所有想法先落这里，再决定做不做。生命周期：捕获 → 评估（价值/成本）→ 立项 → 完成/归档。</p>
+<p>规则：点子不占主线时间；立项必须挂到 P1/P2/P3 或某条支线，并写清验收物。</p></div>
+
+<h2>新增点子</h2>
+<div class="card">
+<input id="t" placeholder="点子标题（一句话）">
+<select id="c"><option>P1 星标管家</option><option>P2 AI资讯雷达</option><option>P3 Agent工作台</option><option>博客</option><option>课程项目</option><option>知识库</option><option>毕设</option><option>简历面板</option><option>独立探索</option></select>
+<textarea id="d" rows="2" placeholder="它解决什么问题？做成什么样算完成？"></textarea>
+<label>价值 <select id="v"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>成本 <select id="k"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<p><button onclick="add()">加入点子库</button> <small>性价比 = 价值×2 − 成本，自动排序参考。数据保存在本机浏览器。</small></p></div>
+
+<h2>点子列表</h2>
+<p><button class="on" onclick="flt('all',this)">全部</button><button onclick="flt('捕获',this)">捕获</button><button onclick="flt('评估',this)">评估</button><button onclick="flt('立项',this)">立项</button><button onclick="flt('完成',this)">完成</button><button onclick="flt('归档',this)">归档</button></p>
+<div class="grid" id="list"></div>
+<p><small>种子点子来自总计划 v4 的各支线增量候选；状态推进点卡片按钮。正式立项的点子同步写进对应项目规格。</small></p>
+</div>
+<script>
+var SEED=[
+["星标自动分类（AI打标）","P1 星标管家","用大模型按 README 给 93 星标自动打标签，与人工分类对比准确率",5,2,"评估"],
+["星标周报推送","P1 星标管家","每周把新增星标与热门项目生成周报推到邮箱/博客",3,2,"捕获"],
+["资讯源可信度评分","P2 AI资讯雷达","给每个资讯源按历史准确率打分，低分源降权",4,3,"捕获"],
+["面试题每日一题","P2 AI资讯雷达","从知识库抽题生成每日一题，错题回流毕设错题本",4,2,"评估"],
+["笔记问答 MCP Server","P3 Agent工作台","把 Obsidian 笔记检索暴露为 MCP 工具，Agent 可查笔记",5,3,"立项"],
+["博客自动周报生成","P3 Agent工作台","Agent 汇总本周提交/周记生成博客草稿，人审后发布",4,2,"捕获"],
+["黑马点评加评论功能","课程项目","无教程独立功能：探店评论+敏感词过滤",4,2,"立项"],
+["苍穹订单状态机重构练习","课程项目","用枚举+状态机重写订单状态流转并写对比文",3,2,"捕获"],
+["毕设面试报告导出","毕设","面试结束生成 PDF 报告（得分/薄弱点/建议）",5,2,"立项"],
+["毕设掌握度图表","毕设","知识点掌握度雷达图，答辩演示亮点",4,2,"评估"],
+["旧笔记价值分拣","知识库","旧 Vault 按价值评分分拣：保留/归档/舍弃",5,2,"立项"],
+["博客评论与统计","博客","接入评论系统与访问统计，看哪些文有人读",3,1,"捕获"],
+["简历一键导出 PDF","简历面板","面板数据生成一页 PDF 简历，里程碑自动更新",4,2,"评估"],
+["GitHub 贡献图美化","简历面板","保持提交节奏，让贡献图成为简历证据",3,1,"捕获"],
+["语音面试模式","毕设","语音输入+TTS 播报，答辩加分项（成本高，慎选）",4,5,"捕获"],
+["星标项目部署练手","独立探索","把星标里的 Dify/Ollama 部署到 VPS 练运维",3,2,"捕获"],
+["408 错题卡片系统","知识库","408 错题做成间隔重复卡片，面试前刷",4,2,"捕获"],
+["个人品牌页","博客","博客加作品集页：项目卡片+上线链接+简历",4,1,"评估"]];
+var S=JSON.parse(localStorage.getItem('ideaBank')||'null');
+if(!S){S=SEED.map(function(x){return{t:x[0],c:x[1],d:x[2],v:x[3],k:x[4],s:x[5]}});save()}
+var F='all';
+function save(){localStorage.setItem('ideaBank',JSON.stringify(S))}
+function cls(c){return c.indexOf('P1')==0||c.indexOf('P2')==0||c.indexOf('P3')==0?'t1':c=='毕设'?'t5':c=='知识库'?'t4':c=='博客'?'t2':c=='课程项目'?'t3':'tg'}
+function render(){var arr=S.map(function(x,i){x.i=i;x.sc=x.v*2-x.k;return x}).filter(function(x){return F=='all'||x.s==F}).sort(function(a,b){return b.sc-a.sc});
+document.getElementById('list').innerHTML=arr.map(function(x){return '<div class="card"><span class="tag '+cls(x.c)+'">'+x.c+'</span><span class="tag tg">'+x.s+'</span><b>'+x.t+'</b><p><small>'+x.d+'</small></p><p>价值 '+x.v+' · 成本 '+x.k+' · <span class="score">性价比 '+x.sc+'</span></p><button onclick="mv('+x.i+',1)">推进状态</button><button onclick="del('+x.i+')">删除</button></div>'}).join('')||'<p>该状态下暂无点子。</p>'}
+var ORDER=['捕获','评估','立项','完成','归档'];
+function mv(i,d){var x=S[i];var n=ORDER.indexOf(x.s)+d;if(n>=0&&n<ORDER.length)x.s=ORDER[n];save();render()}
+function del(i){if(confirm('删除这个点子？')){S.splice(i,1);save();render()}}
+function flt(f,b){F=f;document.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render()}
+function add(){var t=document.getElementById('t').value.trim();if(!t)return alert('先写标题');S.unshift({t:t,c:document.getElementById('c').value,d:document.getElementById('d').value.trim(),v:+document.getElementById('v').value,k:+document.getElementById('k').value,s:'捕获'});save();render();document.getElementById('t').value='';document.getElementById('d').value=''}
+render();
+</script></body></html>

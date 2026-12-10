@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参考博主学习历程 · 李阳博客借鉴分析</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#23201b;--mut:#6f6a5f;--line:#e5ddcf;--red:#b33a2b;--gold:#b8862b;--blue:#2f5d8a;--green:#2e7d5b;--purple:#6a4a9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#2b2118,#5a2e22 55%,#8a5a2b);color:#fff7e8;border-radius:18px;padding:26px 22px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.3}.hero p{margin:6px 0;color:#f3e3c8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:13px}
+nav{position:sticky;top:0;background:rgba(246,243,236,.95);backdrop-filter:blur(6px);padding:10px 4px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px}
+h2{font-size:21px;margin:34px 0 6px;border-left:5px solid var(--red);padding-left:10px}h3{font-size:16px;margin:18px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
+.t1{background:var(--blue)}.t2{background:var(--green)}.t3{background:var(--purple)}.t4{background:var(--gold)}.t5{background:var(--red)}
+small{color:var(--mut)}ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:#f1e9d8}
+.twrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}.tl .card{position:relative}.tl .card:before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.bar .lab{width:86px;text-align:right;color:var(--mut)}.bar .fill{height:16px;border-radius:4px;background:var(--blue);min-width:2px}.bar .n{font-weight:700}
+pre{background:#2b2620;color:#f3ead8;border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}button.on{background:var(--red);color:#fff;border-color:var(--red)}
+a{color:var(--blue)} .ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}
+.callout{background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:14px 16px;margin:12px 0}
+@media(max-width:640px){.hero h1{font-size:21px}table{font-size:12.5px}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>参考博主学习历程 · 李阳博客借鉴分析</h1>
+<p>对象：李阳「李阳的秘密小屋」（lyay23.github.io）· 武汉纺织大学软件工程 · 超图软件 GIS 实习生</p>
+<p><b>一句话主线：</b>计算机基础与 408 → Java Web 项目跟做 → 独立改造与报错复盘 → 微服务与中间件 → GIS 实习场景学习 → 面试与基础补强。最值得学的是「学一个主题，做一个功能，记录一次问题，形成一个可讲述成果」的闭环。</p>
+<div class="chips"><span class="chip">归档 33 篇</span><span class="chip">2024-10 — 2026-03</span><span class="chip">java 12 · 实习 7 · 408 6 · 面试 3</span><span class="chip">5 个阶段</span><span class="chip">API 模型分析 + 助手核对优化</span></div></div>
+<nav><a href="#timeline">五阶段时间线</a><a href="#data">数据图</a><a href="#methods">六条方法</a><a href="#proscons">优点与短板</a><a href="#map">P1/P2/P3 借鉴映射</a><a href="#weeks">12周微调</a><a href="#tpl">三个模板</a><a href="#list">33篇清单</a><a href="#src">来源与方法</a></nav>
+
+<h2 id="timeline">一、五阶段时间线</h2><p class="sub">按公开归档的标题、日期与代表作内容划分；分类篇数只说明重心变化，不代表掌握程度。</p>
+<div class="tl">
+<div class="card"><span class="tag t1">阶段1</span><b>2024-10 — 2025-02 · 基础入门与 408 成体系</b><br><small>主线：C 语言与算法初体验 → 数据结构、计网、操作系统、计组四门收尾</small>
+<ul><li>代表作：《C语言基础》2024-10-10、《力扣》2024-10-21（两数之和等三题 C 题解）、《考研408大纲》2024-11-04、《操作系统》2025-02-20、《计算机组成原理》2025-02-27</li><li>能力跃迁：从接触编程 → 能按 408 四门组织基础知识</li><li>局限：多为课程/备考笔记，证明「学过整理过」，尚不能证明项目中用过</li></ul></div>
+<div class="card"><span class="tag t2">阶段2</span><b>2025-03 — 2025-05 · Java Web 项目跟做与独立改造</b><br><small>主线：javaweb/Spring6/SpringMVC 跟课 → 苍穹外卖、tlias 双项目 → 补前端</small>
+<ul><li>代表作：《javaweb尚硅谷版》2024-12-27（Ajax/ES6/前端工程化）、《Spring6尚硅谷版》2025-03-12、《苍穹外卖》2025-03-15、《tlias智能管理系统》2025-04-07（4-10 完结）、《前端学习（tlias为例）》2025-05-25</li><li>关键行为：tlias 跟做部门/员工管理后独立写班级/学员/统计；苍穹外卖 2025-04-11 自述学完 JavaWeb 后从零重写巩固；报错记录具体（漏注解找错一下午、套餐删关联表失败、前端 null 转 Integer）</li><li>真实需求练手：2025-05-22 随记称一个月接 SSM 作业约 15 单、GitHub 开源小项目，第一次用知识赚钱——随后发现前端迷糊，系统学 Vue/ElementPlus</li></ul></div>
+<div class="card"><span class="tag t3">阶段3</span><b>2025-07 — 2025-08 · 微服务与复杂项目扩展</b><br><small>主线：SpringCloud → 学成在线 B2B2C 微服务（内容/媒资/搜索/分布式事务）</small>
+<ul><li>代表作：《SpringCloud》2025-07-13、《黑马学成在线》2025-08-04</li><li>能力跃迁：单体 CRUD → 接触 MinIO、Elasticsearch、XXL-JOB 转码、断点续传、本地消息表+任务调度解决分布式事务</li><li>注意：学成在线前半是面试话术，把课程项目组织成公司项目叙事——表达可学，边界必须标清</li></ul></div>
+<div class="card"><span class="tag t4">阶段4</span><b>2025-09 — 2025-10 · 面试冲刺与 GIS 实习切换</b><br><small>主线：Redis/八股/自我介绍成稿 → 入职超图后按工作补 MySQL、PostgreSQL/PostGIS</small>
+<ul><li>代表作：《java面试黑马版》2025-09-07、《面试准备》2025-09-24（医院信息管理系统：Spring Boot+Vue3、Redisson 锁防超卖、百炼大模型 AI 辅助诊断）、《MySQL高级与优化》2025-09-30、《PostgreSQL教程》2025-10-02（Docker 部署 PG/PostGIS）、《实习日志》2025-10-09 起</li><li>能力跃迁：课程知识 → 按岗位组织表达；通用 Java → 空间数据（WKT/EWKT/GeoJSON、GiST 索引、空间查询）</li></ul></div>
+<div class="card"><span class="tag t5">阶段5</span><b>2025-10 — 2026-03 · 实习补洞与二次求职准备</b><br><small>主线：Stream/Lambda → 力扣算法、JVM、java高级回补 → 蓝桥杯、RabbitMQ、Java 基础面试题</small>
+<ul><li>代表作：《函数式编程stream+Lambda》2025-10-23、《跳槽准备之力扣算法》2025-11-09、《跳槽准备之JVM》2025-11-13、《java高级》2025-11-25（自认基础太差，回补集合）、《蓝桥杯备考》2025-12-08、《微服务套件》2025-12-29（仅 RabbitMQ 标题未写完）、《无题》2026-03-09（AQS/异常/对象创建/序列化）</li><li>信号：能自我诊断并回补，也暴露基础不稳定、算法间断、输出未闭环</li></ul></div>
+</div>
+
+<h2 id="data">二、数据图：发文节奏与重心</h2><p class="sub">月度发文按归档日期统计（33 篇）；2025-09 峰值对应面试+实习双线，2025-06、2026-01/02 无新文（随记与更新仍在）。</p>
+<div class="grid2"><div class="card"><h3>月度发文</h3><div id="mbars"></div></div>
+<div class="card"><h3>分类重心（有重叠）</h3><div id="cbars"></div><p><small>java 12、实习 7、408 6、面试 3、c语言 1、力扣 1、软件工程 1。标签口径另有 javaweb 8，说明项目类文章实际占比更高。</small></p></div></div>
+
+<h2 id="methods">三、六条可复用学习方法</h2><p class="sub">每条含博主证据、为什么有效、Daniela 的落地动作。</p>
+<div class="grid">
+<div class="card"><h3>1. 先跟做，再独立改造</h3><p><b>证据：</b>tlias 跟做部门/员工后独立写班级/学员/统计（2025-04-07）；苍穹外卖学完后从零重写（2025-04-11 自述）。</p><p><b>为什么有效：</b>跟做降门槛，独立改造迫使理解数据流与业务约束。</p><p><b>落地：</b>P1/P2/P3 各做两轮——最小可运行版 + 一个无教程的独立功能；提交标注 guided / modified / independent。</p></div>
+<div class="card"><h3>2. 把真实报错变成学习材料</h3><p><b>证据：</b>套餐删关联表失败（苍穹）、漏注解/null 转 Integer/漏 id（tlias）、Git 推送与部署问题（实习日志）。</p><p><b>为什么有效：</b>留下「现象—假设—验证—根因—修复」链条，训练排错且成面试素材。</p><p><b>落地：</b>每项目 ≥3 个完整 Issue（复现/日志/根因/修复提交/回归）；P2 记爬虫与 AI 格式失败，P3 记 MCP/RAG 失败。</p></div>
+<div class="card"><h3>3. 课程知识绑定具体功能</h3><p><b>证据：</b>Redis 五类型/Spring Cache/WebSocket 进苍穹项目；PostGIS 空间函数进 GIS 工作；Redis 八股围绕缓存穿透/击穿展开。</p><p><b>落地：</b>每学一主题产出三件套：最小代码 + 项目真实使用记录 + 一张面试卡（为什么用/代价/失败怎么办）。</p></div>
+<div class="card"><h3>4. 按真实环境调整方向</h3><p><b>证据：</b>实习要求 PG → 系统学 PostgreSQL/PostGIS（2025-10-02 起）；实习期学 Stream/Lambda；帮人写作业发现前端弱 → 系统学 Vue（2025-05-25）。</p><p><b>落地：</b>把短板放进项目环境：P1 用 Linux/VPS/Docker 部署练 SSH/日志/重启恢复；每周只选一个阻塞主题补学。</p></div>
+<div class="card"><h3>5. 提前把项目整理成面试材料</h3><p><b>证据：</b>《面试准备》自我介绍+医院系统介绍（2025-09-24）；学成在线前半即面试话术。</p><p><b>落地：</b>每完成一功能填面试卡（背景/职责/问题/方案/失败方案/验证/证据链接）；明确写个人项目/课程改造/独立实现，不把课程项目讲成公司生产项目。</p></div>
+<div class="card"><h3>6. 定期回补基础，用输出验证</h3><p><b>证据：</b>2025-11 自认基础太差回补集合、重启算法与 JVM；2026-03 继续补 AQS 等基础题。</p><p><b>落地：</b>第 4/8/12 周设检查点，用代码演示+口头回答验收（HTTP/数据库/测试、调度/重试/监控、MCP/RAG/权限），不只更新笔记。</p></div>
+</div>
+
+<h2 id="proscons">四、优点与短板</h2>
+<div class="grid2"><div class="card"><h3 class="ok">优点</h3><ul>
+<li><b>阶段迁移清晰：</b>C/408 → JavaWeb → 微服务 → GIS 实习 → 面试补强，重心随目标调整。</li>
+<li><b>有独立功能与重写：</b>tlias 独立模块、苍穹从零重写，超出抄 API。</li>
+<li><b>报错记录具体：</b>问题、定位、根因可追溯，真实性强。</li>
+<li><b>知识迁移到实习领域：</b>PostGIS 空间类型/格式/索引/查询成体系。</li>
+<li><b>真实需求练手：</b>SSM 接单约 15 单并开源小项目，随后针对性补前端（借鉴时改为接真实小需求/开源 Issue，不代写作业）。</li>
+<li><b>自我诊断：</b>承认基础不足并回补集合/JVM/算法。</li></ul></div>
+<div class="card"><h3 class="warn">短板与风险</h3><ul>
+<li><b>课程笔记多、转化不均：</b>期末/课程整理类多，笔记≠掌握，需代码/测试/故障证据。</li>
+<li><b>话术边界风险：</b>学成在线把课程项目包装成公司项目叙事，追问生产细节易穿帮；须标来源与职责。</li>
+<li><b>工程证据薄：</b>有 Docker 单机部署 PG、Git 操作记录，但未见成体系单测/CI/监控/回滚/稳定运行记录（公开归档未展示，不等于没做过）。</li>
+<li><b>算法间断：</b>2024-10 三题后，2025-11 才重启；蓝桥杯自述第一题读不懂。</li>
+<li><b>输出未闭环：</b>《微服务套件》仅 RabbitMQ 标题；基础反复回补说明体系不稳。</li></ul></div></div>
+
+<h2 id="map">五、对 Daniela 12 周计划的借鉴映射</h2><p class="sub">不推翻 v2 路线，只把博主验证过的做法嵌进 P1/P2/P3，并补上他缺的工程证据。</p>
+<div class="twrap"><table><tr><th>博主做法</th><th>对应环节</th><th>具体微调</th><th>验收方式</th></tr>
+<tr><td>跟做→独立改造</td><td>P1 功能、P2 流水线、P3 Workflow</td><td>每项目先最小版，再做 1 个无教程独立功能；提交标来源</td><td>能现场讲清入口/数据流/异常/测试</td></tr>
+<tr><td>报错复盘</td><td>P1 调试、P2 爬虫/AI/推送失败、P3 MCP/RAG 调试</td><td>统一 Issue 模板，每项目 ≥3 个完整案例</td><td>Issue 含复现/日志/根因/修复/回归</td></tr>
+<tr><td>知识绑定功能</td><td>P1 缓存与数据层、P2 调度与队列、P3 检索与工具调用</td><td>每技术点绑功能+技术卡（理由/替代/代价）</td><td>有代码链接+日志/截图+1 分钟口头解释</td></tr>
+<tr><td>按环境补学</td><td>P1 部署、P2 监控、P3 编排</td><td>Linux/VPS/Docker 作三项目真实运行环境；记 SSH/日志/端口/备份</td><td>VPS 部署成功、重启恢复、有健康检查</td></tr>
+<tr><td>提前写面试材料</td><td>三项目交付</td><td>每项目备 30 秒/90 秒/3 分钟三版，标贡献边界</td><td>脱稿讲清背景/难点/失败/验证证据</td></tr>
+<tr><td>回补基础</td><td>P1 HTTP/DB/测试、P2 调度/可靠性、P3 RAG/权限</td><td>每周一主题最小实验；第4/8/12周检查点</td><td>实验可运行且能说明解决哪个阻塞</td></tr>
+<tr><td>持续日志</td><td>全程记录</td><td>每周短日志：目标/提交/问题/结果/下周计划</td><td>12 周 12 条，均链 commit/Issue/部署地址</td></tr>
+<tr><td>真实需求练手（SSM 接单）</td><td>P1 后穿插</td><td>改为接开源 Issue 或真实小需求，练需求沟通与交付；不代写作业</td><td>有外部需求记录+交付回执+复盘</td></tr>
+</table></div>
+
+<h2 id="weeks">六、12 周微调（v2.1 增量）</h2>
+<div class="grid2"><div class="card"><h3>节奏不变，证据加厚</h3><ul>
+<li><b>第1-4周 P1：</b>核心功能+数据库+基础测试+Docker 本地+VPS 第一版部署；第4周检查点（HTTP/DB/测试口头验收）</li>
+<li><b>第5-8周 P2：</b>爬虫/去重/AI 输出校验/定时/推送/失败监控；算法改固定频率（每周定量+错题复盘），避免面试前重启</li>
+<li><b>第9-12周 P3：</b>MCP/Skill/Workflow/RAG/PWA；三项目统一日志、文档、部署与面试材料</li></ul></div>
+<div class="card"><h3>新增四条硬规则</h3><ul>
+<li>每项目 ≥1 独立功能、≥3 报错案例、≥3 面试卡（主介绍/难点/故障）</li>
+<li>所有经历标来源：课程跟做 / 个人改造 / 独立实现 / 真实需求</li>
+<li>补齐博主缺的：CI 测试门禁、部署回滚演练、监控与健康检查留证</li>
+<li>并行只设一个主项目，防多线半成品（《微服务套件》式未写完）</li></ul></div></div>
+<div class="callout"><b>总评：</b>最值得学的是把学习、项目、报错、面试表达串成可追溯闭环；最不该学的是基础与证据未稳时多线铺开，并把课程项目过度包装成生产项目。</div>
+
+<h2 id="tpl">七、三个可直接套用的模板</h2><p class="sub">点「复制」即可粘到你的周记 / GitHub Issue / 项目文档里。</p>
+<div class="card"><h3>模板1 · 学习/实习日志 <button onclick="cp('t1',this)">复制</button></h3><pre id="t1">## 学习日志 YYYY-MM-DD
+- 项目/模块：
+- 今日目标：
+- 来源标记：课程跟做 / 个人改造 / 独立实现 / 真实需求
+- 完成的代码/配置/操作（附 commit 链接）：
+- 核心概念（用自己的话）：
+- 关键命令/接口/SQL：
+- 遇到的问题：
+- 结果：完成 / 部分完成 / 阻塞
+- 验证方式（测试/日志/截图）：
+- 新结论：
+- 仍不确定：
+- 下一步（具体到动作）：</pre></div>
+<div class="card"><h3>模板2 · 报错复盘 <button onclick="cp('t2',this)">复制</button></h3><pre id="t2">## 报错复盘：<标题>
+- 时间/项目/分支/commit：
+- 环境（OS/运行方式/DB/依赖版本）：
+- 预期结果：
+- 实际结果：
+- 最小复现步骤：
+- 错误日志/截图：
+- 初始猜测：
+- 排查过程（含无效方案）：
+- 关键证据：
+- 最终根因：
+- 修复方案（附 commit）：
+- 回归验证：
+- 防复发（测试/监控/文档）：
+- 可抽象的通用知识：
+- 面试中如何准确描述：</pre></div>
+<div class="card"><h3>模板3 · 项目面试话术卡 <button onclick="cp('t3',this)">复制</button></h3><pre id="t3">## 面试卡：<项目名>
+- 类型：个人项目 / 课程改造 / 校内项目 / 真实需求
+- 时间/技术栈：
+- 背景与目标：
+- 我负责的范围（独立功能单列）：
+- 代表性难点：
+- 方案选择与理由（及放弃的方案）：
+- 如何测试与验证（附链接）：
+- 真实故障与修复：
+- 当前局限与改进方向：
+- 30秒版：
+- 90秒版：
+- 3分钟深挖版：
+- 可能追问与证据链接：
+- 不能声称的内容（边界）：</pre></div>
+
+<h2 id="list">八、全量 33 篇清单</h2><p class="sub">点阶段按钮筛选；标题链到原文（链接均为原文现行地址）。类型为分析标注：课程笔记 / 项目实战 / 面试 / 实习 / 算法。</p>
+<div style="margin:8px 0"><button class="on" onclick="flt('all',this)">全部</button> <button onclick="flt('1',this)">阶段1</button> <button onclick="flt('2',this)">阶段2</button> <button onclick="flt('3',this)">阶段3</button> <button onclick="flt('4',this)">阶段4</button> <button onclick="flt('5',this)">阶段5</button></div>
+<div class="twrap"><table id="inv"><tr><th>日期</th><th>标题</th><th>阶段</th><th>类型</th><th>一句话要点</th></tr>
+<tr data-p="5"><td>2026-03-09</td><td><a href="https://lyay23.github.io/posts/0/">无题</a></td><td>5</td><td>面试</td><td>AQS/异常/对象创建/序列化/String 面试题</td></tr>
+<tr data-p="5"><td>2025-12-29</td><td><a href="https://lyay23.github.io/posts/1240/">微服务套件</a></td><td>5</td><td>项目实战</td><td>仅 RabbitMQ 标题，未写完</td></tr>
+<tr data-p="5"><td>2025-12-08</td><td><a href="https://lyay23.github.io/posts/52649/">蓝桥杯备考</a></td><td>5</td><td>算法</td><td>K倍区间等，自述要拿省一</td></tr>
+<tr data-p="5"><td>2025-11-25</td><td><a href="https://lyay23.github.io/posts/26863/">java高级</a></td><td>5</td><td>课程笔记</td><td>自认基础太差，回补集合/红黑树</td></tr>
+<tr data-p="5"><td>2025-11-13</td><td><a href="https://lyay23.github.io/posts/27269/">跳槽准备之JVM</a></td><td>5</td><td>面试</td><td>JVM 概述起跳槽备考</td></tr>
+<tr data-p="5"><td>2025-11-09</td><td><a href="https://lyay23.github.io/posts/34307/">跳槽准备之力扣算法</a></td><td>5</td><td>算法</td><td>摩尔投票/贪心+面试150题，四年后重启刷题</td></tr>
+<tr data-p="5"><td>2025-10-23</td><td><a href="https://lyay23.github.io/posts/60402/">函数式编程stream+Lambda</a></td><td>5</td><td>实习</td><td>实习期学 Stream/Lambda</td></tr>
+<tr data-p="4"><td>2025-10-09</td><td><a href="https://lyay23.github.io/posts/12184/">实习学习笔记</a></td><td>4</td><td>实习</td><td>PostGIS 建表/索引/空间函数；Git 与部署问题</td></tr>
+<tr data-p="4"><td>2025-10-09</td><td><a href="https://lyay23.github.io/posts/65070/">实习日志</a></td><td>4</td><td>实习</td><td>GIS 实习日记：空间类型/格式转换/分析函数</td></tr>
+<tr data-p="4"><td>2025-10-02</td><td><a href="https://lyay23.github.io/posts/23309/">PostgreSQL教程</a></td><td>4</td><td>实习</td><td>Docker 部署 PG/PostGIS，公司要求系统学</td></tr>
+<tr data-p="4"><td>2025-09-30</td><td><a href="https://lyay23.github.io/posts/28220/">MySQL高级与优化</a></td><td>4</td><td>实习</td><td>实习前打基础：DQL/多表/持久层</td></tr>
+<tr data-p="4"><td>2025-09-24</td><td><a href="https://lyay23.github.io/posts/29545/">java面试笔记八股文（二）</a></td><td>4</td><td>面试</td><td>面向对象/集合等基础篇</td></tr>
+<tr data-p="4"><td>2025-09-24</td><td><a href="https://lyay23.github.io/posts/1918/">面试准备</a></td><td>4</td><td>面试</td><td>自我介绍+医院系统项目+八股</td></tr>
+<tr data-p="4"><td>2025-09-08</td><td><a href="https://lyay23.github.io/posts/11096/">Redis黑马版</a></td><td>4</td><td>课程笔记</td><td>Redis 安装配置与实战笔记</td></tr>
+<tr data-p="4"><td>2025-09-07</td><td><a href="https://lyay23.github.io/posts/45509/">java面试黑马版</a></td><td>4</td><td>面试</td><td>Redis 缓存穿透/击穿/双写一致等问答</td></tr>
+<tr data-p="3"><td>2025-08-04</td><td><a href="https://lyay23.github.io/posts/3860/">黑马学成在线</a></td><td>3</td><td>项目实战</td><td>B2B2C 微服务：媒资/转码/分布式事务+面试话术</td></tr>
+<tr data-p="3"><td>2025-07-13</td><td><a href="https://lyay23.github.io/posts/42622/">SpringCloud</a></td><td>3</td><td>课程笔记</td><td>MyBatisPlus 起步+微服务框架（hmall）</td></tr>
+<tr data-p="2"><td>2025-05-25</td><td><a href="https://lyay23.github.io/posts/49515/">前端学习（tlias为例）</a></td><td>2</td><td>项目实战</td><td>因前端迷糊系统学 Vue/ElementPlus</td></tr>
+<tr data-p="2"><td>2025-04-07</td><td><a href="https://lyay23.github.io/posts/37847/">tlias 智能管理系统</a></td><td>2</td><td>项目实战</td><td>跟做后独立写班级/学员/统计，报错复盘多</td></tr>
+<tr data-p="2"><td>2025-03-15</td><td><a href="https://lyay23.github.io/posts/21962/">苍穹外卖</a></td><td>2</td><td>项目实战</td><td>Redis/Cache/定时/WebSocket；从零重写巩固</td></tr>
+<tr data-p="2"><td>2025-03-12</td><td><a href="https://lyay23.github.io/posts/4bb4c1a7/">SpringMVC尚硅谷版</a></td><td>2</td><td>课程笔记</td><td>跟课学 SpringMVC</td></tr>
+<tr data-p="2"><td>2025-03-12</td><td><a href="https://lyay23.github.io/posts/cf9b2ac1/">Spring6尚硅谷版</a></td><td>2</td><td>课程笔记</td><td>IoC/AOP/Log4j2 长笔记</td></tr>
+<tr data-p="1"><td>2025-02-27</td><td><a href="https://lyay23.github.io/posts/f4aafee5/">计算机组成原理</a></td><td>1</td><td>课程笔记</td><td>408 计组收尾</td></tr>
+<tr data-p="1"><td>2025-02-20</td><td><a href="https://lyay23.github.io/posts/2c0aa0f2/">操作系统</a></td><td>1</td><td>课程笔记</td><td>408 操作系统</td></tr>
+<tr data-p="2"><td>2024-12-27</td><td><a href="https://lyay23.github.io/posts/6b1a02dd/">javaweb尚硅谷版</a></td><td>2</td><td>课程笔记</td><td>Ajax/前端工程化/ES6，JavaWeb 入口</td></tr>
+<tr data-p="1"><td>2024-12-27</td><td><a href="https://lyay23.github.io/posts/28799/">日记本</a></td><td>1</td><td>随记</td><td>极短个人日记（全文一句感慨），非学习笔记；2025-07-11 更新</td></tr>
+<tr data-p="1"><td>2024-12-16</td><td><a href="https://lyay23.github.io/posts/6a02f0e2/">软件设计与体系结构</a></td><td>1</td><td>课程笔记</td><td>软件工程课程笔记</td></tr>
+<tr data-p="1"><td>2024-12-14</td><td><a href="https://lyay23.github.io/posts/9d7b4bc6/">计算机网络</a></td><td>1</td><td>课程笔记</td><td>计网整理</td></tr>
+<tr data-p="1"><td>2024-12-03</td><td><a href="https://lyay23.github.io/posts/bd6bfe90/">计算机网络期末版</a></td><td>1</td><td>课程笔记</td><td>计网期末复习</td></tr>
+<tr data-p="1"><td>2024-11-20</td><td><a href="https://lyay23.github.io/posts/6a4c1a7f/">数据结构</a></td><td>1</td><td>课程笔记</td><td>数据结构课程笔记</td></tr>
+<tr data-p="1"><td>2024-11-04</td><td><a href="https://lyay23.github.io/posts/66e64d45/">考研408大纲</a></td><td>1</td><td>课程笔记</td><td>408 备考大纲</td></tr>
+<tr data-p="1"><td>2024-10-21</td><td><a href="https://lyay23.github.io/posts/6ead9846/">力扣</a></td><td>1</td><td>算法</td><td>两数之和等三题 C 题解，初体验</td></tr>
+<tr data-p="1"><td>2024-10-10</td><td><a href="https://lyay23.github.io/posts/9ec06885/">C语言基础</a></td><td>1</td><td>课程笔记</td><td>视频笔记+谭浩强刷题一遍</td></tr>
+
+</table></div>
+<p><small>补充证据（不在 33 篇内）：站内随记 2025-05-22 记录 SSM 接单约 15 单与开源小项目；关于页标注技能含 Java/Docker/Vue/React/Python/Git 等（技能墙仅作自述参考，不计入能力证据）。</small></p>
+
+<h2 id="src">九、来源与方法</h2><div class="card">
+<p><b>分析流程：</b>① 助手核对归档与分类、精读代表作（苍穹外卖、tlias、黑马学成在线、实习日志/笔记、面试准备、Spring6 等）；② 按你的要求用 free.hiyo.top 的 gpt-6.1-sol（流式）做阶段/方法/风险/映射分析（耗时约 330 秒，返回模型 gpt-6.1-sol）；③ 助手做展示优化并校正模型输出：还原真实标题、补入模型未见的《javaweb尚硅谷版》《Spring6尚硅谷版》《日记本》（极短个人日记，旧链接已 404、已换现行链接）与 SSM 接单随记、修正「部署证据」表述（有 Docker 单机部署记录，缺 CI/回滚/监控体系）。</p>
+<p><b>边界：</b>只依据公开博客可见证据；归档未展示的测试/部署/生产职责标为「未见证据」，不推断为没做过。原文版权归博主（站内标注 CC BY-NC-SA 4.0），本页为概括分析并链回原文。</p>
+<p><b>下一步建议：</b>把第六节四条硬规则并入你的学习空间周记与 P1 规格；你选定「第1周写三份规格」或「先要 P1 规格初稿」后，我按模板直接起草。</p></div>
+</div>
+<script>
+var M=[["2024-10",2],["2024-11",2],["2024-12",5],["2025-02",2],["2025-03",3],["2025-04",1],["2025-05",1],["2025-07",1],["2025-08",1],["2025-09",5],["2025-10",4],["2025-11",3],["2025-12",2],["2026-03",1]];
+var C=[["java",12,"#b33a2b"],["实习",7,"#b8862b"],["408",6,"#2f5d8a"],["面试",3,"#6a4a9e"],["c语言",1,"#2e7d5b"],["力扣",1,"#2e7d5b"],["软件工程",1,"#2e7d5b"]];
+function bars(id,data,color){var mx=Math.max.apply(null,data.map(function(x){return x[1]}));document.getElementById(id).innerHTML=data.map(function(x){return '<div class="bar"><span class="lab">'+x[0]+'</span><span class="fill" style="width:'+(x[1]/mx*55)+'%;background:'+(x[2]||color)+'"></span><span class="n">'+x[1]+'</span></div>'}).join("")}
+bars("mbars",M,"#2f5d8a");bars("cbars",C,"#b33a2b");
+function flt(p,b){document.querySelectorAll("nav+div button, .wrap>div button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.querySelectorAll("#inv tr[data-p]").forEach(function(r){r.style.display=(p=="all"||r.dataset.p==p)?"":"none"})}
+function cp(id,b){var t=document.getElementById(id).innerText;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent="已复制";setTimeout(function(){b.textContent="复制"},1500)})}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();b.textContent="已复制";setTimeout(function(){b.textContent="复制"},1500)}}
+</script></body></html>

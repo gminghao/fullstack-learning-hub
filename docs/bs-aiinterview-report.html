@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毕设 bs_aiinterview 项目解析与运行指南</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#23201b;--mut:#6f6a5f;--line:#e5ddcf;--red:#b33a2b;--gold:#b8862b;--blue:#2f5d8a;--green:#2e7d5b;--purple:#6a4a9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#3a2418,#8a4a2b 55%,#b8862b);color:#fff7e8;border-radius:18px;padding:26px 22px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.3}.hero p{margin:6px 0;color:#f3e3c8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:13px}
+nav{position:sticky;top:0;background:rgba(246,243,236,.95);backdrop-filter:blur(6px);padding:10px 4px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px}
+h2{font-size:21px;margin:34px 0 6px;border-left:5px solid var(--gold);padding-left:10px}h3{font-size:16px;margin:18px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
+.t1{background:var(--blue)}.t2{background:var(--green)}.t3{background:var(--purple)}.t4{background:var(--gold)}.t5{background:var(--red)}
+small{color:var(--mut)}ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:#f5ecd7}
+.twrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+pre{background:#2b2620;color:#f3ead8;border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}
+a{color:var(--blue)} .ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}
+.callout{background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:14px 16px;margin:12px 0}
+.callout.red{background:#fdf0ec;border-color:#f0c9bd}
+@media(max-width:640px){.hero h1{font-size:21px}table{font-size:12.5px}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>毕设 bs_aiinterview 项目解析与运行指南</h1>
+<p>对象：gminghao/bs_aiinterview · AI Java Interviewer（Spring AI 智能面试助手）· 2026-12-11 实查</p>
+<p><b>一句话结论：</b>后端骨架完整（RAG 面试 + 简历分析 + 错题本），但前端不在仓、RAG 知识文档缺失、配置含明文密钥——补齐这三件事并加上你的独立增量，就是一篇能答辩的毕设。</p>
+<div class="chips"><span class="chip">Java 21 · Spring Boot 3.4.1</span><span class="chip">Spring AI Alibaba / 通义千问</span><span class="chip">PostgreSQL + pgvector</span><span class="chip">70 个 Java 文件 · 19 个接口</span><span class="chip">运行包已备好</span></div></div>
+<nav><a href="#arch">架构解析</a><a href="#api">接口清单</a><a href="#gaps">缺口与风险</a><a href="#run">运行指南</a><a href="#thesis">论文映射</a><a href="#defense">答辩准备</a><a href="#tasks">改造任务</a></nav>
+
+<h2 id="arch">一、架构解析</h2>
+<div class="card"><pre>前端（缺失，待补 Vue3）──HTTP/SSE──▶ Controller 层（5 个，19 接口）
+                                        │
+        ┌───────────────┬───────────────┼────────────────┐
+   InterviewChat    ResumeService   MistakeBook     UserService
+   Service(SSE流式)  (PDF解析)       (错题CRUD)      (JWT认证)
+        │               │
+  InterViewAssistant  ResumeAgent(ReAct)      RagService
+  (50条上下文记忆)     (结构化JSON提取)         (关键词提取→向量检索)
+        │               │                        │
+        └─────── Spring AI Alibaba / DashScope(通义千问) ───────┘
+                        │
+   PostgreSQL+pgvector(HNSW向量索引) · Redis/Redisson(限流/缓存)
+   InterviewGraphService：状态图编排「检索知识→生成题库」流程</pre></div>
+<div class="grid2"><div class="card"><h3>两个 AI 助手</h3><ul>
+<li><b>InterViewAssistant</b>：面试官角色，MessageWindowChatMemory 保留最近 50 条对话，ChatClient 流式输出（SSE），结合 RAG 检索 Java 知识点出题与评价</li>
+<li><b>ResumeAgent</b>：基于 ReactAgent 的 ReAct 推理，从 PDF/Markdown 简历提取专业知识/项目经验/实习经验，严格 JSON Schema 输出</li></ul></div>
+<div class="card"><h3>RAG 链路</h3><ul>
+<li>启动时 DocumentVectorStoreInitializer 加载 <code>classpath:document/**/*.md</code>，按 400 token 分块（重叠 100）向量化入 pgvector</li>
+<li>检索：AI 先从简历提取技术关键词（场景化短语，如「秒杀超卖 分布式锁」），再向量检索 topK=3、相似度阈值 0.65，上下文上限 8000 字符</li>
+<li>InterviewGraphService 用状态图编排「检索→生成定制题库」，题库按知识点 24 小时过期</li></ul></div></div>
+<div class="card"><h3>工程结构（src/main/java/com/muyulu/aijavainterviewer）</h3>
+<div class="twrap"><table><tr><th>包</th><th>文件数</th><th>职责</th></tr>
+<tr><td>controller</td><td>5</td><td>面试对话/题库/错题本/简历/用户 接口</td></tr>
+<tr><td>service + impl</td><td>10</td><td>面试、Graph 编排、RAG、简历、错题、用户 业务</td></tr>
+<tr><td>assistant</td><td>2</td><td>InterViewAssistant、ResumeAgent</td></tr>
+<tr><td>config</td><td>8</td><td>AI/Redis/安全/MyBatisPlus/pgvector/布隆过滤器 配置</td></tr>
+<tr><td>model</td><td>17</td><td>entity/dto/vo/enums</td></tr>
+<tr><td>common</td><td>16</td><td>通用模块、文档向量初始化器</td></tr>
+<tr><td>aspect/filter/interceptor/graph/tool/mapper</td><td>各1–4</td><td>限流切面、JWT 过滤器、登录拦截、状态图、文件转换工具、MyBatis Mapper</td></tr></table></div>
+<p><small>数据库 5 张表：users、resumes、interview_chat、mistake_book、vector_store（根目录 5 个 SQL 脚本）。依赖亮点：spring-ai-alibaba、pgvector、Redisson、Knife4j、PDFBox、Tess4j（OCR）、Guava（布隆过滤器）、jjwt。</small></p></div>
+
+<h2 id="api">二、接口清单（19 个，上下文路径 /api，端口 8123）</h2>
+<div class="twrap"><table><tr><th>控制器</th><th>接口</th><th>说明</th></tr>
+<tr><td>UserController /user</td><td>POST /register · /login · /logout</td><td>注册登录，JWT 签发</td></tr>
+<tr><td>ResumeController /resume</td><td>POST /create · GET /check</td><td>简历上传解析、状态查询</td></tr>
+<tr><td>InterviewChatController /interview-chat</td><td>POST /start(SSE) · /continue(SSE) · /generate-pool · /preload-pool</td><td>开始/继续面试（流式）、生成与预加载题库</td></tr>
+<tr><td>InterviewTopicsController /interview-topics</td><td>GET /list · /stats · POST /add · DELETE /clear</td><td>知识点题库管理与统计</td></tr>
+<tr><td>MistakeBookController /mistake-book</td><td>POST /add · /add-answer · GET /list · DELETE /delete</td><td>错题本增删查与作答记录</td></tr></table></div>
+<p><small>接口文档：启动后访问 http://localhost:8123/api/doc.html（Knife4j）。</small></p>
+
+<h2 id="gaps">三、缺口与风险（答辩前必修）</h2>
+<div class="callout red"><b>风险1 · 明文密钥公开：</b>application.yml 中有明文数据库密码与 JWT secret，仓库为公开状态。处理：改为环境变量注入（运行包已按此设计），并轮换已暴露的密钥；DashScope Key 只放 .env。</div>
+<div class="grid2"><div class="card"><h3>缺口2 · 前端缺失</h3><p>README 描述了 ai-java-interviewer-front（Vue3+TS），但仓库无此目录。答辩演示二选一：补最小前端（推荐，同时练 P1 技能），或用 Knife4j + 接口演示兜底。</p></div>
+<div class="card"><h3>缺口3 · RAG 文档缺失</h3><p>向量初始化器读 <code>document/**/*.md</code>，仓库无 document/ 目录。fresh 运行后向量库为空，RAG 检索返回空，面试质量打折。用你的 Obsidian Java 笔记清洗后补入（解析器已备好导出功能）。</p></div>
+<div class="card"><h3>缺口4 · 测试薄弱</h3><p>只有 2 个测试类（应用上下文 + 助手测试）。论文「系统测试」章需要补：接口测试、RAG 检索质量评测、限流验证各一组。</p></div>
+<div class="card"><h3>小问题</h3><ul><li>pom 同时含 MySQL 与 PostgreSQL 驱动，可删 MySQL</li><li>profiles.active=local 但无 application-local.yml，靠主 yml 默认值运行，建议补齐或改回默认</li><li>README 中 AI 助手介绍重复两遍，可整理</li></ul></div></div>
+
+<h2 id="run">四、运行指南</h2>
+<div class="card"><h3>方式一：Docker 一键启动（推荐，运行包已备好）</h3>
+<pre># 1. 把运行包三件套放进仓库根目录：docker-compose.yml / Dockerfile / .env.example
+# 2. 复制环境文件并填入自己的通义千问 Key
+cp .env.example .env   # 编辑 SPRING_AI_DASHSCOPE_API_KEY
+# 3. 启动（首次自动建库建表）
+docker compose up -d --build
+# 4. 验证
+curl http://localhost:8123/api/doc.html   # 接口文档可打开即后端就绪
+# 5. 补 RAG 文档：把 Java 知识 .md 放进 src/main/resources/document/ 后重启 app</pre>
+<p><small>compose 内置 pgvector 镜像与健康检查，5 个 SQL 按顺序自动执行；后端通过环境变量连库，不再依赖 yml 明文密码。</small></p></div>
+<div class="card"><h3>方式二：本地 IDE 运行</h3><pre># 环境：JDK 21+ / PostgreSQL 15+(装 vector 插件) / Redis / Node 20+(前端)
+# 1. 建库 aiinterview，依次执行 users.sql resumes.sql interview_chat.sql mistake_book.sql vector_store.sql
+# 2. 改 application.yml 的数据源与 Redis 连接，DashScope Key 用环境变量 SPRING_AI_DASHSCOPE_API_KEY
+# 3. ./mvnw spring-boot:run  →  http://localhost:8123/api/doc.html</pre></div>
+<div class="card"><h3>走通全流程的验证顺序</h3><ul>
+<li>注册 → 登录拿 JWT → 后续请求带 Authorization 头</li>
+<li>上传一份 Java 简历 PDF → /resume/check 看解析出的技能结构</li>
+<li>/interview-chat/generate-pool 生成题库 → /start 开始面试（SSE 流式逐字输出）</li>
+<li>答错一题 → /mistake-book/add 记错题 → /list 验证</li>
+<li>观察日志中 RAG 检索命中的文档来源，确认知识库生效</li></ul></div>
+
+<h2 id="thesis">五、论文章节映射（按常见毕设结构）</h2>
+<div class="twrap"><table><tr><th>论文章</th><th>写什么</th><th>对应代码/素材</th></tr>
+<tr><td>1 绪论</td><td>Java 求职面试练习痛点、AI 面试助手现状、研究内容与创新点（RAG 知识增强 + 简历驱动出题）</td><td>README 功能清单</td></tr>
+<tr><td>2 相关技术</td><td>Spring Boot、Spring AI、RAG、向量数据库 pgvector、Redis、JWT、SSE</td><td>pom 依赖、config 包</td></tr>
+<tr><td>3 需求分析</td><td>用户角色、用例图（注册/简历/面试/错题）、非功能需求（流式低延迟、限流）</td><td>5 个控制器接口</td></tr>
+<tr><td>4 系统设计</td><td>总体架构图、模块划分、数据库 ER（5 表）、RAG 流程、Graph 状态编排、限流设计</td><td>service/graph/aspect 包、SQL 脚本</td></tr>
+<tr><td>5 系统实现</td><td>双助手实现、关键词提取、向量检索参数、简历结构化提取、前端页面（你的增量）</td><td>assistant 包、RagService、你的前端</td></tr>
+<tr><td>6 系统测试</td><td>功能测试用例、RAG 检索质量评测（命中率）、限流验证、并发简单压测</td><td>待补测试（见任务清单）</td></tr>
+<tr><td>7 总结展望</td><td>完成情况、不足（知识库规模、评测深度）、未来工作（多岗位题库、语音面试）</td><td>复盘记录</td></tr></table></div>
+<div class="callout"><b>诚信写法：</b>论文中区分「系统基础框架」与「本人完成工作」：知识库构建（Obsidian 笔记清洗与向量化）、前端实现、独立功能、测试评测、部署改造都写成你的工作量并附提交记录；原有后端模块如实描述为系统组成部分，重点讲清你对它的理解与改造。</div>
+
+<h2 id="defense">六、答辩高频问题准备</h2>
+<div class="grid2"><div class="card"><h3>架构类</h3><ul>
+<li>为什么用 RAG 而不是直接让大模型出题？→ 知识准确性与可控性，检索阈值 0.65 过滤低质结果</li>
+<li>为什么选 pgvector 而不是专用向量库？→ 与业务库同库运维简单，HNSW 索引满足规模</li>
+<li>流式输出怎么实现的？→ SSE（TEXT_EVENT_STREAM），ChatClient 流式订阅</li></ul></div>
+<div class="card"><h3>实现类</h3><ul>
+<li>简历怎么变成考题？→ ResumeAgent 结构化提取 → AI 关键词提取 → 向量检索 → Graph 编排生成题库</li>
+<li>限流怎么做？→ AOP 切面 + Redis 令牌桶，全局/用户/IP 三级</li>
+<li>上下文记忆怎么维护？→ MessageWindowChatMemory 最近 50 条</li></ul></div>
+<div class="card"><h3>测试类</h3><ul>
+<li>怎么证明 RAG 有效？→ 准备 20 题评测集，对比有/无 RAG 的回答命中率（任务清单第 6 项）</li>
+<li>并发与超卖类问题？→ 限流 + 题库 24 小时过期缓存</li></ul></div>
+<div class="card"><h3>个人工作类</h3><ul>
+<li>哪些是你做的？→ 知识库构建、前端、独立功能、Docker 部署、测试评测（附 Git 提交记录）</li>
+<li>遇到的最大问题？→ 从你的报错复盘里选 1 个完整案例讲现象—根因—修复</li></ul></div></div>
+
+<h2 id="tasks">七、改造任务清单（按顺序做）</h2>
+<div class="card"><ul>
+<li><b>1. 安全修复</b>：yml 明文密码/JWT 密钥改环境变量，轮换已暴露密钥，.env 进 .gitignore</li>
+<li><b>2. 跑通后端</b>：Docker 启动，走通注册→简历→面试→错题全流程，截图留证</li>
+<li><b>3. 补 RAG 知识库</b>：Obsidian Java 笔记清洗 → document/（先 20–30 篇核心），验证检索命中</li>
+<li><b>4. 补最小前端</b>：Vue3 四页（登录/简历/面试/错题本），对接 SSE 流式渲染</li>
+<li><b>5. 独立功能</b>：面试报告导出或知识点掌握度图表（二选一），写进论文创新点</li>
+<li><b>6. 测试评测</b>：接口测试 + RAG 20 题评测集 + 限流验证，数据进论文第 6 章</li>
+<li><b>7. 论文与答辩</b>：按映射表写论文，准备演示脚本与高频问答，彩排 2 次</li></ul>
+<p><small>编译验证状态见交付消息；运行包文件在同目录「bs_aiinterview运行包」文件夹（docker-compose.yml、Dockerfile、.env.example）。</small></p></div>
+<p><small>来源：gminghao/bs_aiinterview 仓库实查（README、pom.xml、application.yml、源码结构、SQL 脚本），2026-12-11。密钥类内容已脱敏，未记录任何明文值。</small></p>
+</div></body></html>
