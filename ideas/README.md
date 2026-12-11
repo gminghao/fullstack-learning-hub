@@ -22,3 +22,11 @@
 - 点子不占主线时间；立项后才排期
 - 每周日晚扫一遍捕获区，评估或归档
 - 完成的点子回流能力面板勾选与博客选题
+
+## 参考来源
+
+### 录阶 LuJie CareerKit（毕设前端设计参考，2026-12-11）
+- 产品：https://lujie.chozzc.dev ｜ 收录：https://onesvibe.app/zh/projects/lujie-chozzc ｜ 源码：https://github.com/Chozzc/Lujie-Careerkit（Apache-2.0）
+- 定位：开源 AI 求职工作台，从简历编辑到 Offer 的一站式流程；只借设计语言，不抄代码。
+- 用途：毕设 `gminghao/bs_aiinterview` 前端（Vue 3 + TS）设计参考，分支 `feat/lujie-style-frontend`；设计笔记在知识库 `03-Resources/录阶设计参考_毕设前端.md`，对应规划见毕设综合规划 M3。
+- 借鉴点：工作台式流程、控制中心仪表盘、卡片+步骤条、左右分栏、隐私优先明示、空状态引导、克制视觉语言。
