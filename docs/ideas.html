@@ -1,87 +1,80 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>点子库 · 全栈实战</title>
+<title>点子库 · Daniela</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#23201b;--mut:#6f6a5f;--line:#e5ddcf;--red:#b33a2b;--gold:#b8862b;--blue:#2f5d8a;--green:#2e7d5b;--purple:#6a4a9e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
 .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 60px}
-.hero{background:linear-gradient(135deg,#3a2b18,#b8862b 60%,#2e7d5b);color:#fff7e8;border-radius:18px;padding:24px 22px}
-.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:4px 0;color:#f3e3c8}
-h2{font-size:20px;margin:30px 0 6px;border-left:5px solid var(--gold);padding-left:10px}
+.hero{background:linear-gradient(135deg,#1d2b3a,#2f5d8a 55%,#b8862b);color:#eef6ff;border-radius:18px;padding:26px 22px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:4px 0;color:#d8e8f5}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:12.5px;margin:8px 6px 0 0}
+nav{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+nav a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink);text-decoration:none}
+h2{font-size:20px;margin:34px 0 6px;border-left:5px solid var(--blue);padding-left:10px}
 .sub{color:var(--mut);font-size:14px;margin:2px 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+a.card{display:block;text-decoration:none;color:var(--ink)}a.card:hover{border-color:var(--blue)}
 .tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;color:#fff;margin-right:6px}
 .t1{background:var(--blue)}.t2{background:var(--green)}.t3{background:var(--purple)}.t4{background:var(--gold)}.t5{background:var(--red)}.tg{background:#9a9484}
-small{color:var(--mut)}button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px;margin:2px}
-button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
-input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;width:100%;margin:4px 0;background:#fff}
-.score{font-weight:700;color:var(--red)}
-@media(max-width:640px){.hero h1{font-size:20px}}
+small{color:var(--mut)}ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
+.twrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f1ead9}
+.callout{background:#fdf6e3;border:1px solid #ecd9a8;border-radius:12px;padding:14px 16px;margin:12px 0}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
+.tl div{position:relative;margin:14px 0}.tl div:before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.upd{border-left:3px solid var(--green);padding:6px 0 6px 14px;margin:10px 0}
+.upd b{color:var(--green)}
+footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:640px){.hero h1{font-size:21px}table{font-size:12.5px}}
+
+.badge{display:inline-block;background:#efe7d3;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:12.5px;margin:4px 6px 0 0}
+.st{font-size:12px;border-radius:6px;padding:1px 8px;background:#efe7d3;border:1px solid var(--line);white-space:nowrap}
+.todo{color:var(--mut)} .hist{opacity:.75}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 </style></head><body><div class="wrap">
-<div class="hero"><h1>点子库</h1>
-<p>所有想法先落这里，再决定做不做。生命周期：捕获 → 评估（价值/成本）→ 立项 → 完成/归档。</p>
-<p>规则：点子不占主线时间；立项必须挂到 P1/P2/P3 或某条支线，并写清验收物。</p></div>
+<div class="hero"><h1>点子库</h1><p>所有想法先落这里，再决定做不做；不占主线时间</p><div><span class="chip">当前优先级 / 后续候选 / 已归档</span><span class="chip">Trendloom 储备</span></div></div>
+<nav><a href="../index.html">学习中心首页</a><a href="../docs/plan-v11.html">总计划 v11</a><a href="../docs/learning-space.html">学习空间</a><a href="../docs/capability-panel.html">能力与证据面板</a><a href="../docs/resume.html">简历</a><a href="../docs/ideas.html">点子库</a><a href="../docs/bs-aiinterview-report.html">毕设报告</a></nav>
 
-<h2>新增点子</h2>
-<div class="card">
-<input id="t" placeholder="点子标题（一句话）">
-<select id="c"><option>P1 星标管家</option><option>P2 AI资讯雷达</option><option>P3 Agent工作台</option><option>博客</option><option>课程项目</option><option>知识库</option><option>毕设</option><option>简历面板</option><option>独立探索</option></select>
-<textarea id="d" rows="2" placeholder="它解决什么问题？做成什么样算完成？"></textarea>
-<label>价值 <select id="v"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-<label>成本 <select id="k"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-<p><button onclick="add()">加入点子库</button> <small>性价比 = 价值×2 − 成本，自动排序参考。数据保存在本机浏览器。</small></p></div>
+<h2>规则</h2>
+<div class="card"><ul>
+<li>点子不占主线时间；正式排入阶段才做，新点子不会自动进入当前主线。</li>
+<li>每条点子写清：解决的问题、价值/成本（性价比=价值×2−成本）、与当前阶段关系、停止条件。</li>
+<li>状态：候选 / 已排入 / 进行中 / 暂停 / 已验证 / 已归档。本页为发布快照（2026-12-11），判断过程存 Obsidian。</li>
+</ul></div>
+<h2>当前优先级（已排入阶段）</h2>
+<div class="twrap"><table><tr><th>点子</th><th>阶段关系</th><th>状态</th><th>价值</th><th>成本</th><th>性价比</th></tr><tr><td><b>热门体育赛事门票候补与履约平台</b><br><small>简历项目一：热点库存原子预占、订单状态机、候补公平分配、MQ 幂等、压测报告</small></td><td>主线·阶段二</td><td><span class="st">已排入</span></td><td>5</td><td>4</td><td>6</td></tr>
+<tr><td><b>ScriptFlow 短视频文案工作流</b><br><small>简历项目二：Brief 导入→选题→脚本分镜→标题标签→RAG 合规审查→人工确认导出；刻意做小</small></td><td>主线·阶段三</td><td><span class="st">已排入</span></td><td>5</td><td>3</td><td>7</td></tr>
+<tr><td><b>黑马点评加评论功能</b><br><small>无教程独立功能：探店评论+敏感词过滤</small></td><td>穿插·阶段一</td><td><span class="st">已排入</span></td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td><b>旧笔记价值分拣</b><br><small>旧 Vault 按价值分拣：保留/待审/舍弃，确认后再迁入新库</small></td><td>穿插</td><td><span class="st">已排入</span></td><td>5</td><td>2</td><td>8</td></tr>
+</table></div>
+<h2>后续候选</h2>
+<div class="twrap"><table><tr><th>点子</th><th>阶段关系</th><th>状态</th><th>价值</th><th>成本</th><th>性价比</th></tr><tr><td><b>Trendloom 短视频内容生产平台（完整版）</b><br><small>热点日更+选题评分+模板拆解+RAG 合规+多平台适配+评论分诊与竞品雷达；token 测算月 1731 万（全 Max 粗算约 306 元/月）；ScriptFlow 之后二期评估</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>5</td><td>4</td><td>6</td></tr>
+<tr><td><b>AI 代码评审流水线</b><br><small>GitHub PR 触发→仓库 RAG+MCP 测试/静态分析→结构化审查→人工确认回写评论；带标注评测集</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>5</td><td>4</td><td>6</td></tr>
+<tr><td><b>模块化健身软件（吃·练·睡）</b><br><small>大学生+财务宽裕健身者；吃/练/睡三核心 + Agent 联动决策；模块按需下载，核心免费</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>5</td><td>3</td><td>7</td></tr>
+<tr><td><b>开发者资源平台+抢票模块</b><br><small>星标/资讯平台主体加活动报名抢票模块</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>4</td><td>3</td><td>5</td></tr>
+<tr><td><b>校园真实场景系统</b><br><small>活动报名/实验室预约/二手交易，有真实用户与业务规则</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td><b>星标自动分类（AI 打标）</b><br><small>大模型按 README 给 93 星标自动打标签，与人工分类对比准确率</small></td><td>穿插</td><td><span class="st">候选</span></td><td>5</td><td>2</td><td>8</td></tr>
+<tr><td><b>星标周报推送</b><br><small>新增星标与热门项目生成周报推到邮箱/博客</small></td><td>穿插</td><td><span class="st">候选</span></td><td>3</td><td>2</td><td>4</td></tr>
+<tr><td><b>资讯源可信度评分</b><br><small>给每个资讯源按历史准确率打分，低分源降权</small></td><td>穿插·资讯雷达</td><td><span class="st">候选</span></td><td>4</td><td>3</td><td>5</td></tr>
+<tr><td><b>面试题每日一题</b><br><small>从知识库抽题生成每日一题，错题回流毕设错题本</small></td><td>穿插</td><td><span class="st">候选</span></td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td><b>笔记问答 MCP Server</b><br><small>把 Obsidian 笔记检索暴露为 MCP 工具</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>5</td><td>3</td><td>7</td></tr>
+<tr><td><b>苍穹订单状态机重构练习</b><br><small>用枚举+状态机重写订单状态流转并写对比文</small></td><td>穿插·阶段一</td><td><span class="st">候选</span></td><td>3</td><td>2</td><td>4</td></tr>
+<tr><td><b>毕设面试报告导出</b><br><small>面试结束生成 PDF 报告（得分/薄弱点/建议）</small></td><td>交付任务</td><td><span class="st">候选</span></td><td>5</td><td>2</td><td>8</td></tr>
+<tr><td><b>毕设掌握度图表</b><br><small>知识点掌握度雷达图，答辩演示亮点</small></td><td>交付任务</td><td><span class="st">候选</span></td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td><b>简历一键导出 PDF</b><br><small>面板数据生成一页 PDF 简历，阶段验收时更新</small></td><td>穿插</td><td><span class="st">候选</span></td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td><b>语音面试模式</b><br><small>语音输入+TTS 播报，答辩加分项（成本高，慎选）</small></td><td>交付任务</td><td><span class="st">候选</span></td><td>4</td><td>5</td><td>3</td></tr>
+<tr><td><b>星标项目部署练手</b><br><small>把星标里的 Dify/Ollama 部署到 VPS 练运维</small></td><td>穿插·阶段一④</td><td><span class="st">候选</span></td><td>3</td><td>2</td><td>4</td></tr>
+<tr><td><b>408 错题卡片系统</b><br><small>408 错题做成间隔重复卡片</small></td><td>穿插</td><td><span class="st">候选</span></td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td><b>个人品牌页</b><br><small>博客加作品集页：项目卡片+上线链接+简历（博客本人建立）</small></td><td>后续候选</td><td><span class="st">候选</span></td><td>4</td><td>1</td><td>7</td></tr>
+</table></div>
+<h2>已归档 / 已验证</h2>
+<div class="twrap"><table><tr><th>点子</th><th>阶段关系</th><th>状态</th><th>价值</th><th>成本</th><th>性价比</th></tr><tr><td><b>录阶设计参考（毕设前端）</b><br><small>借录阶设计语言（浅色底/白卡片/圆角/侧栏）做毕设前端，不抄代码；最小验证：毕设前端骨架已按此风格落地；退出条件：毕设交付后归档为参考</small></td><td>穿插·参考</td><td><span class="st">已验证</span></td><td>4</td><td>1</td><td>7</td></tr>
+<tr><td><b>高并发票务系统（12306 式自研）</b><br><small>已并入票务平台（借架构不抄业务）；不做真实抢票</small></td><td>已归档</td><td><span class="st">已归档</span></td><td>5</td><td>4</td><td>6</td></tr>
+</table></div>
+<details class="hist"><summary>历史规则（已归档）</summary>
+<div class="card"><p>旧规则：捕获 → 评估 → 立项（挂到 P1/P2/P3 或支线）→ 完成/归档。阶段制对齐后废止，保留备查。</p></div></details>
 
-<h2>点子列表</h2>
-<p><button class="on" onclick="flt('all',this)">全部</button><button onclick="flt('捕获',this)">捕获</button><button onclick="flt('评估',this)">评估</button><button onclick="flt('立项',this)">立项</button><button onclick="flt('完成',this)">完成</button><button onclick="flt('归档',this)">归档</button></p>
-<div class="grid" id="list"></div>
-<p><small>种子点子来自总计划 v4 的各支线增量候选；状态推进点卡片按钮。正式立项的点子同步写进对应项目规格。</small></p>
-</div>
-<script>
-var SEED=[
-["ScriptFlow 短视频文案工作流","项目二·AI线","简历第二项目：Brief导入→选题→脚本分镜→标题标签→合规审查→人工确认导出；刻意做小（无日更知识库、无雷达），4周完成，练手Agent/Workflow/状态机/RAG/评测",5,3,"立项"],
-
-["Trendloom 短视频内容生产平台（完整版）","点子库·后续扩展","完整设计计划见计划v7：热点日更（03:00跑批+DailyHotApi/RSS主源+DataXAPI补充+官方API并行申请）、选题评分公式、模板结构化拆解、RAG合规、多平台适配、评论分诊与竞品雷达；token测算月1731万（全Max粗算约306元/月）；先做简化版ScriptFlow练手，Trendloom作二期扩展",5,4,"评估"],
-
-["AI代码评审流水线","项目二·AI线","GitHub PR触发→仓库RAG+MCP测试/静态分析→结构化审查→人工确认回写评论；带标注评测集，主流AI+Workflow产品（模型讨论首选）",5,4,"立项"],
-["热门体育赛事门票候补与履约平台","项目一·业务线","热点库存原子预占、订单状态机、候补公平分配、MQ幂等、压测报告；业务外壳避开12306复刻感（模型讨论首选）",5,4,"立项"],
-
-["模块化健身软件（吃·练·睡）","产品点子","目标用户：大学生+财务宽裕健身者；三大核心=吃（饮食快速记录与建议）/练（计划记录与动作指导）/睡（睡眠追踪与恢复评分），Agent做三者联动决策（睡眠差→降训练强度、训练日→调蛋白质目标）；模块按需下载，核心免费、增强模块可付费",5,3,"评估"],
-
-["高并发票务系统（12306式自研）","项目一·业务线","自研模拟票务平台：余票库存预扣、候补队列、限流防刷、分布式锁防超卖、MQ异步出票；参考星标中的12306抢票复刻学架构，不做真实抢票",5,4,"评估"],
-["开发者资源平台+抢票模块","项目一·业务线","星标/资讯平台主体加技术活动报名抢票模块：真实数据故事+秒杀级技术点，压测出真实数字",4,3,"评估"],
-["校园真实场景系统","项目一·业务线","活动报名/实验室预约/二手交易，有真实用户与业务规则，差异化强但需用户渠道",4,4,"捕获"],
-["AI产品新方向（跳出当前项目）","项目二·AI线","主流AI开发+Workflow的产品化点子，待与模型讨论后细化：候选含AI代码评审流水线、智能工单、数据分析Copilot、会议行动项",5,3,"捕获"],
-
-["星标自动分类（AI打标）","P1 星标管家","用大模型按 README 给 93 星标自动打标签，与人工分类对比准确率",5,2,"评估"],
-["星标周报推送","P1 星标管家","每周把新增星标与热门项目生成周报推到邮箱/博客",3,2,"捕获"],
-["资讯源可信度评分","P2 AI资讯雷达","给每个资讯源按历史准确率打分，低分源降权",4,3,"捕获"],
-["面试题每日一题","P2 AI资讯雷达","从知识库抽题生成每日一题，错题回流毕设错题本",4,2,"评估"],
-["笔记问答 MCP Server","P3 Agent工作台","把 Obsidian 笔记检索暴露为 MCP 工具，Agent 可查笔记",5,3,"立项"],
-["博客自动周报生成","P3 Agent工作台","Agent 汇总本周提交/周记生成博客草稿，人审后发布",4,2,"捕获"],
-["黑马点评加评论功能","课程项目","无教程独立功能：探店评论+敏感词过滤",4,2,"立项"],
-["苍穹订单状态机重构练习","课程项目","用枚举+状态机重写订单状态流转并写对比文",3,2,"捕获"],
-["毕设面试报告导出","毕设","面试结束生成 PDF 报告（得分/薄弱点/建议）",5,2,"立项"],
-["毕设掌握度图表","毕设","知识点掌握度雷达图，答辩演示亮点",4,2,"评估"],
-["旧笔记价值分拣","知识库","旧 Vault 按价值评分分拣：保留/归档/舍弃",5,2,"立项"],
-["博客评论与统计","博客","接入评论系统与访问统计，看哪些文有人读",3,1,"捕获"],
-["简历一键导出 PDF","简历面板","面板数据生成一页 PDF 简历，里程碑自动更新",4,2,"评估"],
-["GitHub 贡献图美化","简历面板","保持提交节奏，让贡献图成为简历证据",3,1,"捕获"],
-["语音面试模式","毕设","语音输入+TTS 播报，答辩加分项（成本高，慎选）",4,5,"捕获"],
-["星标项目部署练手","独立探索","把星标里的 Dify/Ollama 部署到 VPS 练运维",3,2,"捕获"],
-["408 错题卡片系统","知识库","408 错题做成间隔重复卡片，面试前刷",4,2,"捕获"],
-["个人品牌页","博客","博客加作品集页：项目卡片+上线链接+简历",4,1,"评估"]];
-var S=JSON.parse(localStorage.getItem('ideaBank')||'null');
-if(!S){S=SEED.map(function(x){return{t:x[0],c:x[1],d:x[2],v:x[3],k:x[4],s:x[5]}});save()}
-var F='all';
-function save(){localStorage.setItem('ideaBank',JSON.stringify(S))}
-function cls(c){return c.indexOf('P1')==0||c.indexOf('P2')==0||c.indexOf('P3')==0?'t1':c=='毕设'?'t5':c=='知识库'?'t4':c=='博客'?'t2':c=='课程项目'?'t3':'tg'}
-function render(){var arr=S.map(function(x,i){x.i=i;x.sc=x.v*2-x.k;return x}).filter(function(x){return F=='all'||x.s==F}).sort(function(a,b){return b.sc-a.sc});
-document.getElementById('list').innerHTML=arr.map(function(x){return '<div class="card"><span class="tag '+cls(x.c)+'">'+x.c+'</span><span class="tag tg">'+x.s+'</span><b>'+x.t+'</b><p><small>'+x.d+'</small></p><p>价值 '+x.v+' · 成本 '+x.k+' · <span class="score">性价比 '+x.sc+'</span></p><button onclick="mv('+x.i+',1)">推进状态</button><button onclick="del('+x.i+')">删除</button></div>'}).join('')||'<p>该状态下暂无点子。</p>'}
-var ORDER=['捕获','评估','立项','完成','归档'];
-function mv(i,d){var x=S[i];var n=ORDER.indexOf(x.s)+d;if(n>=0&&n<ORDER.length)x.s=ORDER[n];save();render()}
-function del(i){if(confirm('删除这个点子？')){S.splice(i,1);save();render()}}
-function flt(f,b){F=f;document.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render()}
-function add(){var t=document.getElementById('t').value.trim();if(!t)return alert('先写标题');S.unshift({t:t,c:document.getElementById('c').value,d:document.getElementById('d').value.trim(),v:+document.getElementById('v').value,k:+document.getElementById('k').value,s:'捕获'});save();render();document.getElementById('t').value='';document.getElementById('d').value=''}
-render();
-</script></body></html>
+<footer>全栈实战学习中心 · 阶段制（不设周数，按学习进度推进）· 本站为发布快照：学习空间管勾选，Obsidian 管笔记与证据，GitHub 站展示阶段汇总，简历只收「可写入简历」条目 · 快照发布于 2026-12-11</footer>
+</div></body></html>
