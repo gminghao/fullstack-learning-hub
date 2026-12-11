@@ -28,60 +28,65 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 .upd b{color:var(--green)}
 footer{margin-top:40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:640px){.hero h1{font-size:21px}table{font-size:12.5px}}
+
+.badge{display:inline-block;background:#efe7d3;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:12.5px;margin:4px 6px 0 0}
+.st{font-size:12px;border-radius:6px;padding:1px 8px;background:#efe7d3;border:1px solid var(--line);white-space:nowrap}
+.todo{color:var(--mut)} .hist{opacity:.75}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 </style></head><body><div class="wrap">
-<div class="hero"><h1>全栈实战学习中心</h1>
-<p>Daniela · 12 周毕业生全栈实战：三个真实项目打通开发全流程</p>
-<p>主线 P1 星标项目管家 → P2 AI 资讯雷达 → P3 个人 Agent 工作台</p>
-<div><span class="chip">1 主线 + 5 支线</span><span class="chip">后端 Java 全家桶 · 前端 Vue</span><span class="chip">参考：李阳博客 + Easy-Vibe</span><span class="chip">每周更新</span></div></div>
-<nav><a href="#pages">全部页面</a><a href="#overview">总览</a><a href="#weeks">12周路线</a><a href="#refs">参考资料</a><a href="#updates">更新日志</a></nav>
+<div class="hero"><h1>全栈实战学习中心</h1><p>Daniela · 毕业生全栈实战：先学技术、练手穿插，后做简历项目</p><p>阶段一基础技术闭环 → 阶段二票务平台 → 阶段三 ScriptFlow → 简历定稿</p><div><span class="chip">阶段制 · 不设周数</span><span class="chip">后端 Java 全家桶 · 前端 Vue</span><span class="chip">简历动态增长</span><span class="chip">每周复盘</span></div></div>
+<nav><a href="index.html">学习中心首页</a><a href="docs/plan-v11.html">总计划 v11</a><a href="docs/learning-space.html">学习空间</a><a href="docs/capability-panel.html">能力与证据面板</a><a href="docs/resume.html">简历</a><a href="docs/ideas.html">点子库</a><a href="docs/bs-aiinterview-report.html">毕设报告</a></nav>
 
-<h2 id="pages">全部页面</h2><p class="sub">本站随学习进度持续更新：每周日晚同步面板勾选、周记与新产出，里程碑更新计划与简历版本。</p>
+<h2>当前状态</h2>
+<div class="card"><span class="badge">当前阶段：阶段一 · 基础技术闭环</span><span class="badge">当前学习单元：后端闭环（待启动）</span><span class="badge">已选技术栈：Vue3 / TypeScript / Element Plus</span><span class="badge">最近更新：2026-12-11</span>
+<p>阶段制、不设周数：先把技术学了、练手项目穿插，简历前期只动态增加技术栈，博客由本人建立与写作；票务平台与 ScriptFlow 是后期完成简历的项目。毕设是交付任务，不计学习进度。</p></div>
+
+<h2>阶段路线</h2>
 <div class="grid">
-<a class="card" href="docs/plan-v4.html"><span class="tag t1">总计划</span><b>全栈实战总计划 v4</b><p><small>技术栈锁定、参考资料体系、五支线、12 周排期、时间预算与风险护栏</small></p></a>
-<a class="card" href="docs/capability-panel.html"><span class="tag t2">面板</span><b>动态能力面板</b><p><small>70 项能力勾选、技能条、项目证据卡、简历就绪度</small></p></a>
-<a class="card" href="docs/ideas.html"><span class="tag t4">点子库</span><b>点子库</b><p><small>想法捕获→评估→立项，按性价比排序，种子点子 18 条</small></p></a>
-<a class="card" href="docs/resume.html"><span class="tag t2">简历</span><b>求职简历</b><p><small>随里程碑生长的一页简历，可打印导出 PDF</small></p></a>
-<a class="card" href="docs/bs-aiinterview-report.html"><span class="tag t5">毕设</span><b>毕设项目解析与运行指南</b><p><small>bs_aiinterview 架构、接口、缺口、运行步骤、论文映射与答辩准备</small></p></a>
-<a class="card" href="docs/liyang-blog-analysis.html"><span class="tag t3">参考</span><b>李阳博客借鉴分析</b><p><small>33 篇学习历程五阶段拆解与 P1/P2/P3 借鉴映射</small></p></a>
- <a class="card" href="docs/learning-space.html"><span class="tag t1">空间</span><b>学习空间</b><p><small>12 周实战学习空间：任务、进度与学习记录集中入口</small></p></a>
+<div class="card"><span class="tag t1">阶段一</span><b>基础技术闭环</b><p>学技术 + 练手穿插：①后端闭环（Java/Spring Boot/MyBatis-Plus/MySQL，苍穹外卖阅读对照）②Redis（黑马点评缓存秒杀）③前端 Vue3/TypeScript/Element Plus ④部署 Docker/Nginx/GitHub Actions。资讯雷达穿插练爬虫与 AI 调用。</p><p><small>出口：每个模块有能跑的练手成果与证据；资讯雷达达到停止条件即暂停。</small></p></div>
+<div class="card"><span class="tag t2">阶段二</span><b>票务平台</b><p>简历项目一 · 热门体育赛事门票候补与履约平台：Redis Lua 原子预占 → 订单状态机 → MQ 异步确认与幂等 → 候补公平分配 → 压测上线。</p><p><small>验收：超卖率 0、重复提交有效订单 = 1、预占 ≥1000 QPS、P95 &lt;150ms（实测为准）。</small></p></div>
+<div class="card"><span class="tag t3">阶段三</span><b>ScriptFlow</b><p>简历项目二 · 短视频文案工作流：Brief 导入 → 选题 → 脚本分镜 → 标题标签 → RAG 合规审查 → 人工确认导出。</p><p><small>验收：结构化成功率 ≥99%、合规召回率 ≥95% 且高风险漏检 0、脚本采纳率 ≥70%（实测为准）。</small></p></div>
+<div class="card"><span class="tag t4">收尾</span><b>简历定稿</b><p>两个简历项目入栏，技术栈只留「可写入简历」条目，附博客链接（博客由本人建立），每条经历可点开验证。</p></div>
 </div>
 
-<h2 id="overview">总览：一条主线，五条支线</h2>
-<div class="twrap"><table><tr><th>线</th><th>目标</th><th>产出</th><th>验收</th></tr>
-<tr><td><span class="tag t1">主线</span>P1→P2→P3</td><td>12 周做完三个可上线项目</td><td>3 个上线地址+仓库+复盘</td><td>P1 核心流程≥95% · P2 分类≥85% · P3 危险拦截 100%</td></tr>
-<tr><td><span class="tag t2">支线A</span>博客</td><td>李阳式技术博客持续输出</td><td>Hexo 站点+每周 1 篇</td><td>文章与项目进度同步</td></tr>
-<tr><td><span class="tag t3">支线B</span>课程项目</td><td>苍穹阅读+黑马点评开发</td><td>结构图/代码/面试卡</td><td>每模块有提交+博客+面试卡</td></tr>
-<tr><td><span class="tag t4">支线C</span>知识库</td><td>Obsidian 新库 Git 同步</td><td>PARA 结构+MOC+RAG 导出</td><td>旧库分拣迁入、周日清 Inbox</td></tr>
-<tr><td><span class="tag t5">支线D</span>毕设</td><td>吃透并跑通智能面试系统</td><td>可运行系统+论文+答辩</td><td>补前端/知识库/安全修复</td></tr>
-<tr><td><span class="tag t1">支线E</span>简历面板</td><td>产出实时变成求职证据</td><td>一页简历+能力面板</td><td>每条经历有链接证据</td></tr></table></div>
-<div class="callout"><b>技术栈（已锁定）：</b>后端 Java 21 + Spring Boot 3 + MyBatis-Plus + MySQL/Redis + Spring AI；前端 Vue 3 + TypeScript + Element Plus；部署 Docker + Nginx + GitHub Actions。其他技术只在项目需要时引入。</div>
 
-<h2 id="weeks">12 周路线</h2>
-<div class="tl">
-<div><b>W1–W4 · P1 星标项目管家</b><br><small>93 星标做全栈网站并上线；苍穹阅读、博客建站、毕设跑通后端同步推进</small></div>
-<div><b>W5–W8 · P2 AI 资讯雷达</b><br><small>爬虫+AI 摘要+定时推送+监控；黑马点评六模块、毕设补前端与知识库</small></div>
-<div><b>W9–W12 · P3 个人 Agent 工作台</b><br><small>MCP/Skill/Workflow/RAG/PWA；毕设论文与答辩、简历终版、投递准备</small></div>
+<h2>项目分类</h2>
+<div class="twrap"><table><tr><th>类别</th><th>对象</th><th>用途</th><th>占主线</th><th>进简历</th></tr>
+<tr><td>练手项目</td><td>苍穹外卖、黑马点评</td><td>阶段一学技术时对照与练习（跟做，标注 guided）</td><td>阶段一内</td><td>默认不单独进</td></tr>
+<tr><td>简历项目</td><td>票务平台、ScriptFlow</td><td>后期完成简历的两个不同质项目</td><td>阶段二 / 三</td><td>是</td></tr>
+<tr><td>交付任务</td><td>智能面试系统毕设</td><td>交学校任务；学完相关技术后复刻巩固</td><td>不计学习进度</td><td>标注「毕设交付」</td></tr>
+<tr><td>穿插工具</td><td>资讯雷达、Easy-Vibe 精读、Codex 实践</td><td>练爬虫/AI/方法，设停止条件</td><td>穿插</td><td>默认不单独进</td></tr></table></div>
+<p class="sub">状态七词：未开始 / 学习中 / 做过练习 / 项目中使用过 / 已验证 / 可写入简历 / 已归档。技能三层：候选条目 → 验证条目 → 简历条目，只有第三层进简历正文。</p>
+
+
+<h2>全部页面</h2>
+<div class="grid">
+<a class="card" href="docs/plan-v11.html"><span class="tag t1">总计划</span><b>全栈实战总计划 v11</b><p>阶段表、四类项目、状态词、维护规则（当前版；v4—v10 为历史归档）</p></a>
+<a class="card" href="docs/learning-space.html"><span class="tag t2">学习空间</span><b>学习空间网页版</b><p>阶段 → 学习单元 → 任务 → 验收条件；每周复盘入口</p></a>
+<a class="card" href="docs/capability-panel.html"><span class="tag t3">面板</span><b>能力与证据面板</b><p>能力按类别与七个标准状态展示（发布快照，勾选在学习空间）</p></a>
+<a class="card" href="docs/resume.html"><span class="tag t4">简历</span><b>求职简历</b><p>随学习动态增长：技能三层，正文只收「可写入简历」条目</p></a>
+<a class="card" href="docs/ideas.html"><span class="tag t5">点子库</span><b>点子库</b><p>当前优先级 / 后续候选 / 已归档；Trendloom 在此储备</p></a>
+<a class="card" href="docs/bs-aiinterview-report.html"><span class="tag tg">毕设交付</span><b>毕设项目解析与运行指南</b><p>智能面试系统：现状、运行指南、复刻巩固清单（交付任务）</p></a>
+<a class="card" href="docs/liyang-blog-analysis.html"><span class="tag tg">参考</span><b>李阳博客借鉴分析</b><p>33 篇学习历程拆解：学主题 → 做功能 → 记问题 → 成讲述成果</p></a>
 </div>
 
-<h2 id="refs">参考资料</h2>
+<h2>技术栈（已锁定）</h2>
+<div class="card">后端 Java 21 + Spring Boot 3 + Spring MVC、MyBatis-Plus、MySQL 8（主）+ PostgreSQL/pgvector（毕设/RAG）、Redis + Redisson、Spring AI Alibaba（通义千问）+ RAG + MCP Java SDK；前端 Vue 3 + TypeScript + Vite + Element Plus + Pinia；测试 JUnit 5 + 接口测试 + 简单压测；部署 Docker Compose + Nginx + VPS + GitHub Actions；Python 仅作数据小脚本。参考 Datawhale Easy-Vibe 只借 Vibe Coding 方法，不换栈。</div>
+
+<h2>参考资料</h2>
 <div class="grid2">
-<div class="card"><h3 style="margin-top:0">李阳博客 · 学习历程样本</h3><ul><li>学项目驱动节奏：跟做→独立改造→报错复盘→面试卡</li><li>分析页见上方「李阳博客借鉴分析」</li></ul></div>
-<div class="card"><h3 style="margin-top:0">Easy-Vibe · Vibe Coding 方法论</h3><ul><li>Stage1 原型→P1 启动；Stage2 全栈/部署→P1/P2；Stage3 Agent/品牌→P3/博客</li><li>只借方法（需求验证、产品闭环），不换栈</li></ul></div>
-<div class="card"><h3 style="margin-top:0">Linux+VPS+Docker 教程</h3><ul><li>部署工具箱，P1 上线时按章取用</li></ul></div>
-<div class="card"><h3 style="margin-top:0">苍穹外卖 / 黑马点评</h3><ul><li>苍穹练读懂结构，黑马练亲手开发高并发，均标注 guided 来源</li></ul></div>
+<div class="card"><b>李阳博客 · 学习历程样本</b><p>跟做 → 独立改造 → 报错复盘 → 面试卡；并行只设一个主项目。</p></div>
+<div class="card"><b>Easy-Vibe · Vibe Coding 方法论</b><p>每日精读（穿插工具）：只借需求验证与产品闭环方法，落到 Java + Vue 栈。</p></div>
+<div class="card"><b>Codex 使用方法</b><p>每日更新（穿插工具）：仓库根目录 AGENTS.md、/plan、/compact 等。</p></div>
+<div class="card"><b>苍穹外卖 / 黑马点评</b><p>阶段一练手：苍穹练读懂结构，黑马练亲手开发缓存与秒杀，均标注 guided 来源。</p></div>
 </div>
 
-<h2 id="updates">更新日志</h2><p class="sub">本站内容更新记录，最新在前。</p>
-<div id="updList"></div>
+<h2>更新日志</h2>
+<div class="upd"><b>2026-12-11 · 阶段制对齐（v11）</b><p>全站由周数排期改为阶段制：学技术+练手穿插在前，简历项目在后；简历动态增长、博客本人自建；毕设标注交付任务。首页、学习空间、能力面板、简历、点子库、毕设报告同步对齐，旧版计划 v4—v10 归档保留。</p></div>
+<div class="upd"><b>2026-12-11 · 学习中心上线</b><p>总计划、能力面板、点子库、简历初稿、毕设解析报告与李阳分析入站，GitHub Pages 发布。</p></div>
 
-<footer>仓库：<a href="https://github.com/gminghao/fullstack-learning-hub">gminghao/fullstack-learning-hub</a> · 毕设：<a href="https://github.com/gminghao/bs_aiinterview">bs_aiinterview</a> · 笔记库（私有）：obsidian-vault<br>更新约定：每周日晚更新面板/周记/点子状态；W4/W8/W12 更新简历与计划版本。</footer>
-</div>
-<script>
-var UPDATES=[
-["2026-12-11","学习中心上线","总计划 v4、能力面板、点子库、简历初稿、毕设解析报告与李阳分析全部入站；GitHub Pages 发布。"],
-["2026-12-11","技术栈锁定","后端 Java 全家桶、前端 Vue；新增支线E 简历+动态能力面板，Easy-Vibe 纳入参考体系。"],
-["2026-12-11","四支线并入计划","博客、苍穹/黑马、Obsidian 知识库、毕设智能面试与主线整合排期。"],
-["2026-12-10","李阳博客分析完成","33 篇全量核对，五阶段学习历程与六条可借鉴方法。"],
-["2026-12-10","12 周路线图 v2","P1/P2/P3 三项目、70 项能力清单、周节奏与验收门槛。"]];
-document.getElementById('updList').innerHTML=UPDATES.map(function(u){return '<div class="upd"><b>'+u[0]+'</b> · '+u[1]+'<br><small>'+u[2]+'</small></div>'}).join('');
-</script></body></html>
+<h2>更新约定</h2>
+<div class="card">单向发布：学习空间管勾选与执行状态 → Obsidian 沉淀笔记与证据 → GitHub 站展示阶段汇总 → 简历只收录已验证成果。每周复盘只记实际进展；阶段验收通过后更新本站阶段状态与简历。</div>
+
+<footer>全栈实战学习中心 · 阶段制（不设周数，按学习进度推进）· 本站为发布快照：学习空间管勾选，Obsidian 管笔记与证据，GitHub 站展示阶段汇总，简历只收「可写入简历」条目 · 快照发布于 2026-12-11</footer>
+</div></body></html>
