@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业生全栈实战学习空间</title>
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf7;--navy:#1f2a44;--red:#b03a2e;--gold:#c9a227;--muted:#6b6f7a;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+header{background:var(--navy);color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0;font-size:26px}header p{margin:8px 0 0;color:#cdd3e0}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{color:var(--navy);border-left:5px solid var(--red);padding-left:12px;margin:4px 0 14px;font-size:20px}
+h3{color:var(--navy);margin:18px 0 8px}
+.badge{display:inline-block;background:#fdeeda;color:#8a5a00;border-radius:20px;padding:2px 12px;font-size:13px;margin-right:6px}
+.tag{display:inline-block;background:#eef2f7;color:var(--navy);border-radius:6px;padding:1px 8px;font-size:12px;margin:2px}
+.timeline{border-left:3px solid var(--gold);margin-left:8px;padding-left:18px}
+.timeline div{margin:10px 0}.timeline b{color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.proj{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.proj b{color:var(--navy)}
+ul{padding-left:20px}li{margin:4px 0}
+.checks{columns:2;column-gap:28px;font-size:14px}@media(max-width:640px){.checks{columns:1}}
+.checks label{display:block;margin:3px 0}
+.note{background:#fff7e6;border:1px solid #f0d9a0;border-radius:10px;padding:12px 16px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+a{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+<h1>毕业生全栈实战学习空间</h1>
+<p>12 周 · 三个真实项目打通开发全流程 · 正式任务 2026-12-20 后启动</p>
+</header>
+<div class="wrap">
+
+<div class="card">
+<h2>总览</h2>
+<p><span class="badge">当前第 1 周</span><span class="badge">前端框架：Vue</span><span class="badge">能力清单 70 项</span></p>
+<p>后端 <b>Java 21 + Spring Boot 3</b>（Java 全家桶），前端 <b>Vue 3 + TypeScript</b>，其他技术栈够用即可。每个项目都要有可访问的上线地址、GitHub 仓库和复盘文档，能直接写进简历并在面试中讲清全过程。</p>
+<div class="note">启动排期：基础设施已就绪（学习中心站、Obsidian 笔记库骨架、毕设编译验证与运行包）。正式任务、毕设修复、P1 启动、博客、旧笔记分拣都在 <b>2026-12-20 之后</b>进行。</div>
+</div>
+
+<div class="card">
+<h2>简历双项目策略</h2>
+<p>简历上放两个不同质化的主项目，其他小助手放 GitHub 或提一嘴。</p>
+<div class="grid">
+<div class="proj"><b>项目一 · 扎实的业务能力</b><br>热门体育赛事门票候补与履约平台<br><span class="tag">Redis Lua 原子预占</span><span class="tag">订单状态机</span><span class="tag">候补公平分配</span><span class="tag">MQ 异步确认</span><span class="tag">幂等消费</span><span class="tag">k6 压测</span><br>验收：超卖率 0、重复提交有效订单 = 1、预占 ≥1000 QPS、P95 &lt;150ms（实测为准）</div>
+<div class="proj"><b>项目二 · 主流 AI + Workflow 产品</b><br>ScriptFlow 短视频文案工作流<br><span class="tag">Agent</span><span class="tag">Workflow 状态机</span><span class="tag">RAG 合规</span><span class="tag">结构化输出</span><span class="tag">AI 评测</span><br>流程：Brief 导入 → 选题 Agent → 脚本/分镜 Agent → 标题与标签 → RAG 合规审查 → 人工确认导出。刻意做小：无日更知识库、无竞品雷达、无评论分诊。<br>验收：结构化成功率 ≥99%、合规召回率 ≥95% 且高风险漏检 0、脚本采纳率 ≥70%（实测为准）</div>
+</div>
+<p style="font-size:14px;color:var(--muted)">毕设（智能面试，Spring AI + RAG + pgvector）在简历上压缩为 1—2 条。完整版 Trendloom 短视频内容生产平台已进点子库作后续扩展。</p>
+</div>
+
+<div class="card">
+<h2>12 周路线</h2>
+<div class="timeline">
+<div><b>第 1—6 周 · 项目一：门票候补与履约平台</b><br>W1 最小下单闭环 → W2 库存与预占 → W3 订单状态机与支付超时释放 → W4 候补队列公平分配 → W5 MQ 异步确认与幂等 → W6 压测、限流与上线</div>
+<div><b>第 7—10 周 · 项目二：ScriptFlow 短视频文案工作流</b><br>W7 导入与空壳 → W8 选题与脚本 → W9 合规与状态机 → W10 评测与部署</div>
+<div><b>第 11—12 周 · 整合缓冲</b><br>简历定稿、演示视频、双项目联调复盘</div>
+</div>
+</div>
+
+<div class="card">
+<h2>五条支线</h2>
+<ul>
+<li><b>A · 个人博客</b>：参考李阳博客，新建 gminghao.github.io 源码仓（Hexo + Butterfly + Actions）</li>
+<li><b>B · 课程项目实战</b>：苍穹外卖阅读 + 黑马点评功能开发（跟做项目，简历上标注为课程跟做）</li>
+<li><b>C · Obsidian 知识库</b>：私有仓 obsidian-vault，PARA 结构 + Git 云端备份；旧库分拣后再迁入</li>
+<li><b>D · 毕设智能面试</b>：修复明文密钥、补前端、补 RAG 知识文档、本地 Docker 运行验证</li>
+<li><b>E · 求职简历 + 动态能力面板</b>：70 项能力勾选 + 技能条 + 项目证据卡 + 简历就绪度</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>能力清单（70 项 · 10 组）</h2>
+<div class="checks">
+<label>☐ 前端：Vue 3 组合式 API / TypeScript / Vite / Element Plus / Pinia / 路由守卫 / ECharts</label>
+<label>☐ 后端：Spring Boot 3 / Spring MVC / MyBatis-Plus / 事务 / 拦截器 / 全局异常 / 参数校验</label>
+<label>☐ 数据库：MySQL 8 索引与事务 / PostgreSQL + pgvector / Redis 数据结构 / Redisson 分布式锁</label>
+<label>☐ 测试：JUnit 5 / MockMvc 接口测试 / Testcontainers / k6 压测 / 边界与异常用例</label>
+<label>☐ 部署：Docker Compose / Nginx 反向代理 / VPS 运维 / GitHub Actions CI / 健康检查与回滚</label>
+<label>☐ 运维：日志与监控 / 定时任务 / 备份 / 成本熔断 / 告警</label>
+<label>☐ GitFlow：分支模型 / PR 评审 / 冲突解决 / 语义化提交 / Release</label>
+<label>☐ 爬虫：HTTP 请求 / 解析 / 反爬合规边界 / 定时增量</label>
+<label>☐ AI 接入：Spring AI Alibaba / 通义千问 / 提示词工程 / RAG / 向量检索 / 结构化输出</label>
+<label>☐ Agent/Workflow：状态机 / 工具调用 / MCP 接入 / Skill 编排 / 评测集</label>
+</div>
+<p style="font-size:13px;color:var(--muted)">完整 70 项勾选清单见动态能力面板（本地保存）。</p>
+</div>
+
+<div class="card">
+<h2>周记</h2>
+<p><b>第 1 周 · 基础设施就绪</b>：学习中心站已上线、Obsidian 骨架已建、毕设编译验证通过；正式任务 2026-12-20 后启动；毕设待修清单：明文密钥改环境变量并轮换、补前端、补 RAG 知识文档。</p>
+</div>
+
+<div class="card">
+<h2>点子库精选</h2>
+<ul>
+<li><b>Trendloom 短视频内容生产平台</b>（储备）：完整版设计——热点日更、选题评分、模板拆解、RAG 合规、多平台适配、评论分诊与竞品雷达；先做 ScriptFlow 练手，二期再扩展</li>
+<li><b>模块化健身软件（吃·练·睡）</b>：大学生 / 财务宽裕健身者自用，核心吃练睡 + 按需下载模块</li>
+<li><b>AI 代码评审流水线</b>：PR 自动评审 + 规则库 + 评测集</li>
+<li><b>AI 求职作战台</b>：毕设拓展方向</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>相关链接</h2>
+<ul>
+<li>学习中心站：<a href="https://gminghao.github.io/fullstack-learning-hub/">gminghao.github.io/fullstack-learning-hub</a></li>
+<li>学习中心仓库：<a href="https://github.com/gminghao/fullstack-learning-hub">github.com/gminghao/fullstack-learning-hub</a></li>
+<li>笔记库（私有）：<a href="https://github.com/gminghao/obsidian-vault">github.com/gminghao/obsidian-vault</a></li>
+<li>毕设仓库：<a href="https://github.com/gminghao/bs_aiinterview">github.com/gminghao/bs_aiinterview</a></li>
+</ul>
+</div>
+
+</div>
+<footer>毕业生全栈实战学习空间 · 网页版 · 与学习空间内容同步 · 更新于 2026-12-11</footer>
+</body>
+</html>
